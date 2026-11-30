@@ -29,6 +29,8 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   customer_code "E-1567". El escaneo del QR en Loyverse se hace desde "Añadir cliente" (no el escáner de artículos);
   la cámara de Loyverse lee QR. Para ENTREGAR: cambiar al token real de Sano (vault.update_secret en SQL Editor, Kevin
   pega el token) y el cron sincroniza solo a los clientes en el Loyverse real. OJO: el token sigue siendo el de PRUEBA.
+- 2026-11-30: migración 021 · el cron "loyverse-sync" ahora corre cada 15 s (antes cada minuto) para que el
+  registro de clientes y los sellos se vean más rápido. pg_cron 1.6 admite segundos. Seguro para el límite de Loyverse.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
