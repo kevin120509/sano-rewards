@@ -22,6 +22,13 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   Un `vercel --prod` pelón (sin --build-env) compila sin Supabase → app en blanco (me pasó este día; se arregló
   re-desplegando con los --build-env). Desde la RAÍZ tampoco: crea proyecto basura "tarjetas-lealtad". Los pushes a
   GitHub NO despliegan solos.
+- 2026-11-30: ENCENDIDO el registro automático de clientes en Loyverse (migración 020). El cron "loyverse-sync"
+  (cada minuto) ahora llama con ?clientes=1, así que cada persona que se registra en la app aparece sola en Loyverse
+  en ~1 min con su customer_code (= su código, ej. E-1567). Probado en la cuenta de PRUEBA Codia: los 4 clientes
+  (C-4971, C-5777, C-5785, E-1567) sincronizados; verificado leyendo de Loyverse que E-1567 = "Kevin Vargas" con
+  customer_code "E-1567". El escaneo del QR en Loyverse se hace desde "Añadir cliente" (no el escáner de artículos);
+  la cámara de Loyverse lee QR. Para ENTREGAR: cambiar al token real de Sano (vault.update_secret en SQL Editor, Kevin
+  pega el token) y el cron sincroniza solo a los clientes en el Loyverse real. OJO: el token sigue siendo el de PRUEBA.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
