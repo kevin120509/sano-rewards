@@ -5,7 +5,7 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
 - App real: sano-rewards-real.vercel.app (Vercel, deploy con VERCEL_ORG_ID/PROJECT_ID, ver Publicar-en-Vercel.bat).
   sano-rewards-demo.vercel.app solo redirige a la real.
 - Backend Supabase (proyecto xddzafjkmtxgwqmrcdwg). Migraciones aplicadas hasta 016 (016 aplicada 2026-10-22 por SQL Editor desde el Chrome de Kevin). Edge function loyverse-sync v3.
-- Loyverse: cuenta de PRUEBA "Codia". pg_cron cada minuto pide tickets (y cada 5 min descuentos, categorías y productos).
+- Loyverse: cuenta REAL de Sano Bistro desde 2026-12-03 (antes PRUEBA "Codia"). pg_cron cada 15 s pide tickets y registra clientes nuevos (y cada 5 min descuentos, categorías y productos).
   Webhook solo como respaldo. Diario 00:10 (Progreso): daily_maintenance (vence cupones, reintenta tickets con error).
 - Spec 004 (tarjeta básica) IMPLEMENTADA y probada con ventas reales: 7 sellos + bebida en la 8.ª, sello con compra
   ≥ $65 (1/día), panadería ($200 en sello 1, 15 días), cold foam ($250, 30 días), bebida 30 días desde el día
@@ -31,6 +31,14 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   pega el token) y el cron sincroniza solo a los clientes en el Loyverse real. OJO: el token sigue siendo el de PRUEBA.
 - 2026-11-30: migración 021 · el cron "loyverse-sync" ahora corre cada 15 s (antes cada minuto) para que el
   registro de clientes y los sellos se vean más rápido. pg_cron 1.6 admite segundos. Seguro para el límite de Loyverse.
+- 2026-12-03: EN PRODUCCIÓN. Kevin cambió el Vault `loyverse_token` al token REAL de Sano Bistro (vault.update_secret
+  en SQL Editor; Claude nunca ve la llave). Verificado: GET /merchant → 200, business_name "Sano Bistro"
+  (cuenta pau.bmd@gmail.com). El sistema ya lee ventas reales (da sellos reales) y registra clientes nuevos en el
+  Loyverse real cada 15 s. Limpieza de clientes de prueba: BORRADOS C-5777 (Óscar Mendoza) y C-4971 (Victor);
+  CONSERVADOS E-1567 (Kevin) y C-5785 (Pau), reconectados (loyverse_customer_id → null) y recreados en el Loyverse
+  real (verificado por API: ambos aparecen con su customer_code). Admins intactos (tabla `staff`, no se tocó).
+  PENDIENTE antes de promocionar: confirmar en el Loyverse real que existen las categorías de los cupones
+  (panadería $200, cold foam $250) para que esos regalos se detecten.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
