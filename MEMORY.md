@@ -37,8 +37,12 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   Loyverse real cada 15 s. Limpieza de clientes de prueba: BORRADOS C-5777 (Óscar Mendoza) y C-4971 (Victor);
   CONSERVADOS E-1567 (Kevin) y C-5785 (Pau), reconectados (loyverse_customer_id → null) y recreados en el Loyverse
   real (verificado por API: ambos aparecen con su customer_code). Admins intactos (tabla `staff`, no se tocó).
-  PENDIENTE antes de promocionar: confirmar en el Loyverse real que existen las categorías de los cupones
-  (panadería $200, cold foam $250) para que esos regalos se detecten.
+  CUPONES CONFIGURADOS EN PRODUCCIÓN (2026-12-03): se crearon por API 3 descuentos VARIABLE_AMOUNT en el Loyverse
+  real de Sano ("Sano Rewards - Bebida gratis" 1421b2ef, "- Panaderia gratis" ff668d43, "- Cold foam gratis" 746e567b)
+  y se engancharon en program_settings (drink/bakery/coldfoam_discount_id). promo_category_ids ahora excluye del
+  "precio regular" a Eventos (af84339e), Envíos (30605928) y Tienda (4f7e645c); cuentan Alimentos, Bebidas, Extras,
+  Panadería. El canje se marca usado cuando el cajero aplica el descuento correspondiente en el ticket (015c).
+  SIN BORRAR nada existente (solo se agregó). FALTA probar el canje real con la primera venta que use un descuento.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
