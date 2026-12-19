@@ -72,6 +72,10 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   1 cupón/día, reinicio de mes y respaldo): todo OK. Textos de app (Condiciones, inicio, historial) y guía actualizados.
   Las 2 tarjetas reales (nov, 0 sellos) se reinician solas en la próxima corrida diaria.
   OJO: la guía publicada como artifact (QXP48ritwkJ2V2vnCYJaMP) quedó con el texto viejo "no vencen".
+  PUBLICADO 2026-12-18 (dpl_ENyMxwRQ…, incluye botón "Escanear QR" del Mostrador): /condiciones y /r/<token>
+  verificados en vivo. LECCIÓN: Vercel NO tiene variables de entorno; un `vercel deploy --prod` sin --build-env deja
+  la app en blanco (pasó y se hizo rollback en 1 min). Siempre deploy desde frontend/ con --build-env leyendo
+  .env.live.local, y tras un rollback hay que `vercel promote` el deploy nuevo.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
