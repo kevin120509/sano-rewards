@@ -44,15 +44,19 @@ Deno.serve(async (req) => {
   let customers: Record<string, unknown> | null = null;
   if (params.has("clientes")) {
     const pend = (await sb.rpc("loyverse_customers_pending", { p_secret: secret, p_limit: 20 }))
-      .data as { id: string; code: string; name: string; group?: string }[] | null;
+      .data as { id: string; code: string; name: string; group?: string; phone?: string; email?: string }[] | null;
     const pairs: { customer_id: string; loyverse_id: string }[] = [];
+    const create = (body: Record<string, unknown>) => fetch("https://api.loyverse.com/v1.0/customers", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
     for (const c of pend ?? []) {
-      const res = await fetch("https://api.loyverse.com/v1.0/customers", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
-        // La nota lleva el grupo (categoría) para que el cajero lo vea en el POS (mig 022).
-        body: JSON.stringify({ name: c.name, customer_code: c.code, ...(c.group ? { note: `Grupo: ${c.group}` } : {}) }),
-      });
+      // Nombre + código (lo que trae su QR) + grupo en la nota (mig 022) + teléfono y correo para buscarlo en el POS (mig 023).
+      const base = { name: c.name, customer_code: c.code, ...(c.group ? { note: `Grupo: ${c.group}` } : {}) };
+      let res = await create({ ...base, ...(c.phone ? { phone_number: c.phone } : {}), ...(c.email ? { email: c.email } : {}) });
+      // Si Loyverse rechaza el teléfono/correo (formato o repetido), igual se crea con lo básico para no dejarlo fuera.
+      if (!res.ok && (c.phone || c.email)) res = await create(base);
       if (res.ok) { const d = await res.json(); if (d?.id) pairs.push({ customer_id: c.id, loyverse_id: d.id as string }); }
     }
     const marked = pairs.length ? (await sb.rpc("loyverse_customers_mark", { p_secret: secret, p_pairs: pairs })).data : 0;

@@ -55,6 +55,13 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   img). Cliente de prueba BORRADO en Loyverse (HTTP 200) y en BD (auth.users → cascada). Quedan 2 clientes.
   A Loyverse NO se mandan teléfono ni correo (solo nombre, código, nota). El correo de confirmación dice
   "CLIENTE CONSENTIDO" en el encabezado aunque sea otro grupo (plantilla fija). Sin probar: escaneo en el POS.
+- 2026-12-18 (2): Mig 023 + loyverse-sync v6: a Loyverse también van phone_number y email del perfil (si Loyverse los
+  rechaza, reintenta solo con nombre/código/nota). C-1567 y C-5785 actualizados (HTTP 200, con tel y correo).
+  Kevin: el cliente se BUSCA desde NUESTRO sistema (Mostrador). Mostrador ahora tiene botón "Escanear QR" (cámara;
+  BarcodeDetector nativo o jsQR) → llena el buscador con el código y abre la tarjeta si hay 1 resultado. Un lector USB
+  (teclea código + Enter) también abre directo. Búsqueda ya cubría código/nombre/teléfono/correo (staff_search_customers).
+  tests/qr-scan.test.ts (jsQR lee C/E/G/O). Build y 23/23 tests OK. FALTA: deploy del frontend a Vercel (pedir OK) y
+  probar la cámara en el celular/tablet del mostrador con una sesión de staff.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)

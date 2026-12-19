@@ -509,6 +509,16 @@ html[data-theme='sport'] .stamp__date { transform: translateX(-50%) skewX(8deg);
 
 .sp-search input, .sp-search__input, .sp-filters select { width: 100%; font: inherit; font-size: 1.1rem; padding: .85rem 1rem; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
 .sp-search input:focus, .sp-search__input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+
+/* Mostrador: buscador + botón de escanear QR, y la ventana de la cámara */
+.sp-searchrow { display: flex; gap: .6rem; align-items: stretch; }
+.sp-searchrow .sp-search { flex: 1 1 auto; min-width: 0; }
+.sp-scanbtn { flex: 0 0 auto; min-height: 0; padding: .55rem 1rem; font-size: 1rem; border-radius: 14px; }
+.qrscan { position: fixed; inset: 0; z-index: 60; background: rgba(30, 22, 16, .72); display: grid; place-items: center; padding: 1rem; }
+.qrscan__box { width: min(420px, 100%); background: var(--surface); border-radius: 22px; padding: 1.1rem; display: grid; gap: .9rem; text-align: center; }
+.qrscan__title { margin: 0; font-weight: 700; color: var(--ink); }
+.qrscan__frame { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #000; }
+.qrscan__frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sp-filters { display: grid; gap: .5rem; }
 .sp-filters select { font-size: 1rem; padding: .7rem .9rem; }
 @media (min-width: 560px) { .sp-filters { grid-template-columns: 1fr 12rem; } }
