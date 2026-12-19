@@ -62,6 +62,16 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   (teclea código + Enter) también abre directo. Búsqueda ya cubría código/nombre/teléfono/correo (staff_search_customers).
   tests/qr-scan.test.ts (jsQR lee C/E/G/O). Build y 23/23 tests OK. FALTA: deploy del frontend a Vercel (pedir OK) y
   probar la cámara en el celular/tablet del mostrador con una sesión de staff.
+- 2026-12-18 (3): DECISIÓN KEVIN: los sellos se REINICIAN CADA MES (reemplaza "los sellos no vencen"). Mig 024:
+  private.monthly_reset() (expira tarjetas 'open' de meses anteriores y abre una en cero; NO toca 'reward_ready':
+  la bebida ganada se respeta 30 días), llamado desde daily_maintenance (cron "cerrar-mes" 06:10 UTC = 00:10 CDMX;
+  antes ese cron NO reiniciaba nada) + respaldo en ensure_open_card. process_receipt: v_paid ya no cuenta productos de
+  categorías Envío/Eventos/Catering, y pedidos Delivery/Rappi/Uber/DiDi se ignoran (dining_options_counted null).
+  Probado con 19 casos en transacción revertida (64/65, propina, delivery, envío, 1 sello/día, 7 sellos, bebida
+  desde el día siguiente, bebida pendiente bloquea sellos, canje+sello nuevo, panadería/cold foam 1 por recorrido,
+  1 cupón/día, reinicio de mes y respaldo): todo OK. Textos de app (Condiciones, inicio, historial) y guía actualizados.
+  Las 2 tarjetas reales (nov, 0 sellos) se reinician solas en la próxima corrida diaria.
+  OJO: la guía publicada como artifact (QXP48ritwkJ2V2vnCYJaMP) quedó con el texto viejo "no vencen".
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)

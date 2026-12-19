@@ -65,7 +65,8 @@ export function Conditions() {
 
         <h2>5. Reinicio del recorrido</h2>
         <ul>
-          <li><b>Los sellos no vencen.</b></li>
+          <li><b>Los sellos se reinician el día 1 de cada mes.</b> Si el mes termina sin completar tu tarjeta, empiezas un recorrido nuevo en cero.</li>
+          <li>Si ya ganaste tu bebida, no se pierde con el cambio de mes: puedes canjearla dentro de sus {r.drink_days} días.</li>
           <li>Mientras la bebida final esté pendiente de canje, el recorrido queda completo y no acumula nuevos sellos.</li>
           <li>Al canjear o vencer la bebida final, comienza otro recorrido en cero y se habilitan otra vez panadería y cold foam.</li>
           <li>Si al canjear la bebida pagas además ${r.stamp_min} o más, obtienes el primer sello del nuevo recorrido (y esa compra puede desbloquear los extras).</li>

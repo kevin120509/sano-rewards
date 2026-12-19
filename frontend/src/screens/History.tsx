@@ -29,7 +29,7 @@ export function History() {
                 ))}</ol>
               </div>
             ))}
-        <p className="muted small">Cada visita muestra el día y la hora en que el mesero cobró con tu código. Tus sellos no vencen; al canjear tu bebida gratis empiezas una tarjeta nueva.</p>
+        <p className="muted small">Cada visita muestra el día y la hora en que el mesero cobró con tu código. Tus sellos se reinician el día 1 de cada mes; al canjear tu bebida gratis empiezas una tarjeta nueva.</p>
       </section>
     </div>
   );

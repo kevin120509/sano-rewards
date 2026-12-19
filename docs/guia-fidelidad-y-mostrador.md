@@ -13,7 +13,9 @@ Guía simple para la dueña y el cajero. Explica cómo funciona el programa y qu
   - **Bebida gratis (meta de 7 sellos):** vence **30 días** desde el día siguiente.
 - **1 cupón por día** (los demás siguen disponibles hasta su fecha).
 - **Precio regular** = lo que **no** tiene descuento y **no** es de las categorías **Eventos, Envíos ni Tienda** (esas no cuentan para los cupones de $200/$250).
-- **Los sellos no vencen.**
+- **Los sellos se reinician el día 1 de cada mes** (a las 00:10). La bebida que ya se ganó **no** se pierde: dura sus 30 días.
+- **No cuentan para el sello:** propinas, productos de **Envíos / Eventos / Catering**, ni pedidos de **Delivery** (plataformas de reparto).
+- **Escanear el QR:** en Loyverse escanea el QR de la tarjeta del cliente (o escribe su código, ej. C-1234) para ponerlo en el ticket. En nuestro Mostrador también se puede con el botón **"Escanear QR"**.
 
 ## 2) Paso a paso para el CAJERO
 
