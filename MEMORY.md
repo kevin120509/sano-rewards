@@ -49,7 +49,12 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   enlaces abren la página de su grupo. Mig 022: loyverse_customers_pending devuelve 'group'; Edge Function loyverse-sync
   v5 manda note "Grupo: <nombre>" al crear el cliente en Loyverse. Notas puestas también a C-1567 y C-5785 (HTTP 200).
   OJO: si la dueña pulsa "nuevo token" de un grupo en Admin › Grupos, ese QR impreso deja de servir (reimprimir).
-  Sin probar: registro real de un cliente nuevo vía QR (necesita una cuenta nueva) y escaneo del QR de la tarjeta en el POS.
+  PRUEBA COMPLETA 2026-12-18 (navegador integrado, correo kevin.36137+prueba@gmail.com, código leído con Gmail):
+  QR Estudiantes → /entrar → código → /completar (nombre+tel) → tarjeta E-8909 con badge ESTUDIANTES; en ~20 s ya
+  estaba en Loyverse: nombre, customer_code E-8909, nota "Grupo: Estudiantes". QR de la tarjeta = "E-8909" (alt del
+  img). Cliente de prueba BORRADO en Loyverse (HTTP 200) y en BD (auth.users → cascada). Quedan 2 clientes.
+  A Loyverse NO se mandan teléfono ni correo (solo nombre, código, nota). El correo de confirmación dice
+  "CLIENTE CONSENTIDO" en el encabezado aunque sea otro grupo (plantilla fija). Sin probar: escaneo en el POS.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
