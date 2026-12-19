@@ -44,13 +44,14 @@ Deno.serve(async (req) => {
   let customers: Record<string, unknown> | null = null;
   if (params.has("clientes")) {
     const pend = (await sb.rpc("loyverse_customers_pending", { p_secret: secret, p_limit: 20 }))
-      .data as { id: string; code: string; name: string }[] | null;
+      .data as { id: string; code: string; name: string; group?: string }[] | null;
     const pairs: { customer_id: string; loyverse_id: string }[] = [];
     for (const c of pend ?? []) {
       const res = await fetch("https://api.loyverse.com/v1.0/customers", {
         method: "POST",
         headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ name: c.name, customer_code: c.code }),
+        // La nota lleva el grupo (categoría) para que el cajero lo vea en el POS (mig 022).
+        body: JSON.stringify({ name: c.name, customer_code: c.code, ...(c.group ? { note: `Grupo: ${c.group}` } : {}) }),
       });
       if (res.ok) { const d = await res.json(); if (d?.id) pairs.push({ customer_id: c.id, loyverse_id: d.id as string }); }
     }

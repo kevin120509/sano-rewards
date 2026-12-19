@@ -43,6 +43,13 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   "precio regular" a Eventos (af84339e), Envíos (30605928) y Tienda (4f7e645c); cuentan Alimentos, Bebidas, Extras,
   Panadería. El canje se marca usado cuando el cajero aplica el descuento correspondiente en el ticket (015c).
   SIN BORRAR nada existente (solo se agregó). FALTA probar el canje real con la primera venta que use un descuento.
+- 2026-12-18: QR DE REGISTRO POR GRUPO + GRUPO EN LOYVERSE. Carteles imprimibles (carta) en docs/qr-registro/
+  (PNG por grupo + PDF con los 4), generados con scripts/carteles-qr.mjs (Chrome headless). Cada QR abre
+  /r/<registration_token> → Join guarda el token → register_customer asigna el grupo (C/E/G/O). Probado en vivo: los 4
+  enlaces abren la página de su grupo. Mig 022: loyverse_customers_pending devuelve 'group'; Edge Function loyverse-sync
+  v5 manda note "Grupo: <nombre>" al crear el cliente en Loyverse. Notas puestas también a C-1567 y C-5785 (HTTP 200).
+  OJO: si la dueña pulsa "nuevo token" de un grupo en Admin › Grupos, ese QR impreso deja de servir (reimprimir).
+  Sin probar: registro real de un cliente nuevo vía QR (necesita una cuenta nueva) y escaneo del QR de la tarjeta en el POS.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
@@ -103,7 +110,7 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
 3. Fotos reales de la dueña para cupones (galleta, cold foam) cuando las mande.
 4. Promociones del mes: las carga la dueña en Programa (ella las está preparando).
 5. Cuenta REAL de Sano en Loyverse: token en Vault 'loyverse_token', crear 3 descuentos + categoría de paquetes, elegirlos en Programa, registrar webhook.
-6. Convenios (Estudiantes, GYM, OZON): reglas especiales después; por ahora mismas reglas. Quitar SHOW_GROUP_LINKS cuando haya QR impresos.
+6. Convenios (Estudiantes, GYM, OZON): reglas especiales después; por ahora mismas reglas. QR listos (docs/qr-registro, 2026-12-18): quitar SHOW_GROUP_LINKS cuando estén impresos en el local.
 7. Dueña real: INVITACIÓN owner guardada 2026-10-26 para su correo (tabla staff_invites; verificado: sin otra cuenta ni rol). Falta que ELLA entre con código por correo y confirmar que ve el panel completo. Borrar cuentas de prueba al final.
    2026-10-27: Kevin pidió 3 admins más; agregadas invitaciones owner (staff_invites, SQL Editor desde el Chrome de Kevin, `on conflict do nothing`, verificado con select): emoncan27@gmail.com (aún sin cuenta), kevin.36137@gmail.com y victorcado29@gmail.com (estos dos YA tienen tarjeta de cliente: decisión de Kevin, la tarjeta no se borra y sigue sumando por Loyverse, pero con ese correo la app solo muestra el panel y no su tarjeta; ver app-context.tsx load()). Falta que entren y confirmar que ven /admin. Sin comprobar: si esas tarjetas cuentan en "Clientes registrados" del Resumen.
 8. Drive (2.0 Sino Coffe › 05 Documentacion tecnica): Claude no tiene permiso de escribir (carpeta de Víctor); copia local al día en _drive/05, subirla a mano. Correos por Gmail SMTP llegan lento: considerar Resend.
