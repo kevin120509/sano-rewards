@@ -76,6 +76,14 @@ Historial completo anterior: docs/historial-MEMORY-hasta-2026-10-13.md
   verificados en vivo. LECCIÓN: Vercel NO tiene variables de entorno; un `vercel deploy --prod` sin --build-env deja
   la app en blanco (pasó y se hizo rollback en 1 min). Siempre deploy desde frontend/ con --build-env leyendo
   .env.live.local, y tras un rollback hay que `vercel promote` el deploy nuevo.
+- 2026-12-18 (4): DECISIÓN KEVIN: panadería y cold foam 1 vez por CICLO (el reinicio mensual no los vuelve a dar;
+  se rehabilitan al completar tarjeta = canjear/vencer bebida). Mig 025 (private.extra_allowed + process_receipt) y
+  026 (corrección: el ciclo se mide contra la tarjeta más reciente, para que la compra del 7.º sello no regale otro
+  extra). Probado en transacción revertida (A 260 → extras; reinicio; B 260 → solo sello; 7.º sello → sin extra;
+  canje+260 → extras; siguiente 300 → solo sello). Cupones manuales del admin no se limitan.
+  Primer reinicio REAL hecho 2026-12-18 22:54: C-1567 y C-5785 pasaron de nov (0 sellos) a dic (0 sellos).
+  Guía artifact QXP48ritwkJ2V2vnCYJaMP actualizada (versión 1797656089-0e0b) con reinicio mensual y exclusiones.
+  PENDIENTE "requiere café": canje real con descuento de Loyverse y escaneo con cámara en el Mostrador.
 
 ## Cuentas de prueba (contraseñas en CUENTAS-PRUEBA.local.txt, no subir)
 - kevin.36137+admin@gmail.com (dueña) · kevin.36137+caja@gmail.com (caja) · (cuenta de cliente de prueba C-2891 BORRADA 2026-11-09; para probar como cliente registrar otra por QR)
