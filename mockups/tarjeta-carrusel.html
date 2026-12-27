@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Tarjeta del cliente con carrusel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>body { padding-bottom: 4.5rem; } @media (min-width:1024px){ body { padding-bottom: 0; } }</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar__inner">
+    <a class="brand" href="#" aria-label="Ir al inicio">
+      <img class="brand__img" src="logo-hojas.svg" alt="" style="height:26px">
+      <img class="brand__img" src="logo-sanobistro.svg" alt="Sano Bistro Café" style="height:18px">
+    </a>
+    <nav class="appbar__nav">
+      <a class="appbar__link on" href="#">Tarjeta</a>
+      <a class="appbar__link" href="#">Historial</a>
+      <a class="appbar__link" href="#">Cuenta</a>
+    </nav>
+    <span class="badge appbar__badge">Consentido</span>
+  </div>
+</header>
+
+<div class="sano">
+  <img class="sano__leaves" src="logo-hojas.svg" alt="" aria-hidden="true">
+  <header class="sano__head">
+    <img class="sano-logo" src="logo-sanobistro.svg" alt="@sanobistro" style="height:34px">
+    <p class="sano__tag">Tu tarjeta de lealtad</p>
+    <h1 class="sano__hello"><span>Hola,</span> Emir</h1>
+  </header>
+
+  <div class="sano__cols">
+    <div class="sano__main">
+      <div class="jcard">
+        <h2 class="jcard__title">Tu próxima bebida va por nosotros</h2>
+        <p class="jcard__sub">7 compras desde $65. Bebida gratis en tu 8.ª visita.</p>
+        <ol class="jcard__grid">
+          <li class="jslot jslot--on"><span class="jslot__cup"><svg width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 6c-2 2.5 2 4.5 0 7.5"/><path d="M26 6c-2 2.5 2 4.5 0 7.5"/></g><path fill="currentColor" d="M8 18h28v9a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 27z"/><path fill="none" stroke="currentColor" stroke-width="3.2" d="M36 21h2.5a5 5 0 0 1 0 10H35"/><rect x="6" y="41" width="32" height="3.2" rx="1.6" fill="currentColor"/></svg></span><span class="jslot__n">1</span></li>
+          <li class="jslot jslot--on"><span class="jslot__cup"><svg width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 6c-2 2.5 2 4.5 0 7.5"/><path d="M26 6c-2 2.5 2 4.5 0 7.5"/></g><path fill="currentColor" d="M8 18h28v9a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 27z"/><path fill="none" stroke="currentColor" stroke-width="3.2" d="M36 21h2.5a5 5 0 0 1 0 10H35"/><rect x="6" y="41" width="32" height="3.2" rx="1.6" fill="currentColor"/></svg></span><span class="jslot__n">2</span></li>
+          <li class="jslot jslot--on"><span class="jslot__cup"><svg width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 6c-2 2.5 2 4.5 0 7.5"/><path d="M26 6c-2 2.5 2 4.5 0 7.5"/></g><path fill="currentColor" d="M8 18h28v9a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 27z"/><path fill="none" stroke="currentColor" stroke-width="3.2" d="M36 21h2.5a5 5 0 0 1 0 10H35"/><rect x="6" y="41" width="32" height="3.2" rx="1.6" fill="currentColor"/></svg></span><span class="jslot__n">3</span></li>
+          <li class="jslot"><span class="jslot__num">4</span></li>
+          <li class="jslot"><span class="jslot__num">5</span></li>
+          <li class="jslot"><span class="jslot__num">6</span></li>
+          <li class="jslot"><span class="jslot__num">7</span></li>
+          <li class="jslot jslot--gift"><span class="jslot__cup"><svg width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 6c-2 2.5 2 4.5 0 7.5"/><path d="M26 6c-2 2.5 2 4.5 0 7.5"/></g><path fill="currentColor" d="M8 18h28v9a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 27z"/><path fill="none" stroke="currentColor" stroke-width="3.2" d="M36 21h2.5a5 5 0 0 1 0 10H35"/><rect x="6" y="41" width="32" height="3.2" rx="1.6" fill="currentColor"/></svg></span><span class="jslot__free">GRATIS</span></li>
+        </ol>
+        <p class="jcard__fine">1 visita por día. Personal e intransferible</p>
+      </div>
+      <button type="button" class="sano__codebtn">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>
+        Mostrar código y QR
+      </button>
+    </div>
+
+    <div class="sano__side">
+
+      <!-- ★ CARRUSEL: nueva sección "Del menú", primero en la columna -->
+      <section aria-label="Del menú">
+        <h2 class="sano__h2">Del menú</h2>
+        <div class="car car--side car--hilite">
+          <div class="car__track" id="track">
+            <figure class="car__slide">
+              <div class="car__img car__img--a">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 6c-2 2.5 2 4.5 0 7.5"/><path d="M26 6c-2 2.5 2 4.5 0 7.5"/><path fill="currentColor" stroke="none" d="M8 18h28v9a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 27z"/><path stroke-width="3.2" d="M36 21h2.5a5 5 0 0 1 0 10H35"/><rect x="6" y="41" width="32" height="3.2" rx="1.6" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <span class="car__photo">foto</span>
+              <figcaption class="car__cap"><b>Café de olla</b><span>Bebidas calientes</span></figcaption>
+            </figure>
+            <figure class="car__slide">
+              <div class="car__img car__img--b">
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="rgba(255,255,255,.92)"/><g fill="#B9742F"><circle cx="17" cy="19" r="2.6"/><circle cx="28" cy="16" r="2.2"/><circle cx="30" cy="27" r="2.7"/><circle cx="20" cy="30" r="2.3"/><circle cx="24" cy="23" r="1.8"/></g></svg>
+              </div>
+              <span class="car__photo">foto</span>
+              <figcaption class="car__cap"><b>Concha de vainilla</b><span>Panadería</span></figcaption>
+            </figure>
+            <figure class="car__slide">
+              <div class="car__img car__img--c">
+                <svg viewBox="0 0 48 48"><path d="M13 14h22l-2.5 28a3 3 0 0 1-3 2.7H18.5a3 3 0 0 1-3-2.7z" fill="rgba(255,255,255,.9)"/><path d="M13 14h22l-.9 9H13.9z" fill="#5E7A42"/><ellipse cx="24" cy="13" rx="12" ry="4" fill="#fff"/></svg>
+              </div>
+              <span class="car__photo">foto</span>
+              <figcaption class="car__cap"><b>Cold foam</b><span>Bebidas frías</span></figcaption>
+            </figure>
+            <figure class="car__slide">
+              <div class="car__img car__img--d">
+                <svg viewBox="0 0 48 48" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="3" stroke-linecap="round"><path d="M14 20h20l-3 20H17z"/><path d="M18 20l6-10 6 10"/><circle cx="24" cy="30" r="3.5"/></svg>
+              </div>
+              <span class="car__photo">foto</span>
+              <figcaption class="car__cap"><b>Frappe de temporada</b><span>Especialidades</span></figcaption>
+            </figure>
+            <figure class="car__slide">
+              <div class="car__img car__img--e">
+                <svg viewBox="0 0 48 48" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.6"><path d="M10 34a14 14 0 0 1 28 0z" fill="rgba(255,255,255,.2)"/><path d="M8 38h32M24 12v4M15 17l2 3M33 17l-2 3"/></svg>
+              </div>
+              <span class="car__photo">foto</span>
+              <figcaption class="car__cap"><b>Rebanada de pastel</b><span>Postres</span></figcaption>
+            </figure>
+          </div>
+          <button class="car__nav car__prev" aria-label="Anterior">‹</button>
+          <button class="car__nav car__next" aria-label="Siguiente">›</button>
+          <div class="car__dots" id="dots"></div>
+        </div>
+      </section>
+      <!-- ★ FIN CARRUSEL -->
+
+      <section class="benefits" aria-labelledby="benefits-h">
+        <h2 id="benefits-h" class="sano__h2">Tus beneficios</h2>
+        <ul class="benefits__list">
+          <li class="bitem">
+            <span class="bart"><svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="17" fill="#C98B4E"/><g fill="#4A2C17"><circle cx="17" cy="19" r="2.6"/><circle cx="28" cy="16" r="2.2"/><circle cx="30" cy="27" r="2.7"/><circle cx="20" cy="30" r="2.3"/><circle cx="24" cy="23" r="1.8"/></g></svg></span>
+            <div class="bitem__body">
+              <b>Panadería gratis</b>
+              <span class="bitem__date"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Vence el 28 de feb</span>
+            </div>
+            <span class="bitem__pill">Por usar</span>
+          </li>
+        </ul>
+        <p class="benefits__rule">Un cupón por día</p>
+      </section>
+
+      <section class="promos" aria-labelledby="promos-h">
+        <h2 id="promos-h" class="sano__h2">Promociones del mes</h2>
+        <ul class="promos__list">
+          <li class="promo">
+            <span class="promo__img"><svg width="34" height="34" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 6c-2 2.5 2 4.5 0 7.5"/><path d="M26 6c-2 2.5 2 4.5 0 7.5"/></g><path fill="currentColor" d="M8 18h28v9a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 27z"/><path fill="none" stroke="currentColor" stroke-width="3.2" d="M36 21h2.5a5 5 0 0 1 0 10H35"/><rect x="6" y="41" width="32" height="3.2" rx="1.6" fill="currentColor"/></svg></span>
+            <div class="promo__body">
+              <b>2x1 en cold foam</b>
+              <span class="bitem__date"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Martes y jueves</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="sano__links">
+        <a href="#">Cómo ganar beneficios y condiciones</a>
+        <a href="#">@sanobistro</a>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Navegación">
+  <a class="tab on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg><span>Tarjeta</span></a>
+  <a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Historial</span></a>
+  <a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5 8-5s6.5 1 8 5"/></svg><span>Cuenta</span></a>
+</nav>
+
+<script>
+const track = document.getElementById('track');
+const dots = document.getElementById('dots');
+const slides = [...track.children];
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'car__dot' + (i === 0 ? ' on' : '');
+  d.setAttribute('aria-label', 'Ir a ' + (i + 1));
+  d.onclick = () => slides[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+  dots.appendChild(d);
+});
+const step = () => slides[0].offsetWidth + 11;
+document.querySelector('.car__prev').onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
+document.querySelector('.car__next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
+track.addEventListener('scroll', () => {
+  const i = Math.round(track.scrollLeft / step());
+  [...dots.children].forEach((d, j) => d.classList.toggle('on', j === Math.min(i, slides.length - 1)));
+}, { passive: true });
+
+// Avance automático: pausa al tocar/pasar el mouse y retoma sola.
+const car = document.querySelector('.car');
+let paused = false, resumeT;
+const hold = () => { paused = true; clearTimeout(resumeT); };
+const release = () => { clearTimeout(resumeT); resumeT = setTimeout(() => paused = false, 5000); };
+['pointerenter','touchstart','focusin'].forEach(e => car.addEventListener(e, hold, { passive: true }));
+['pointerleave','touchend','focusout'].forEach(e => car.addEventListener(e, release, { passive: true }));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    if (paused || document.hidden) return;
+    const end = track.scrollWidth - track.clientWidth - 4;
+    if (track.scrollLeft >= end) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else track.scrollBy({ left: step(), behavior: 'smooth' });
+  }, 3600);
+}
+</script>
+</body>
+</html>

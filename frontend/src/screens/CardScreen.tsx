@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarIcon, CodeIcon, Cup, JourneyCard, SanoLogo } from '../components/Journey';
+import { ProductCarousel } from '../components/ProductCarousel';
 import { RewardModal } from '../components/RewardModal';
 import { BRAND } from '../config/brand';
 import { firstName, formatLongDate, formatTime } from '../domain/card';
@@ -81,6 +82,10 @@ export function CardScreen() {
         </div>
 
         <div className="sano__side">
+          <section aria-label="Del menú">
+            <h2 className="sano__h2">Del menú</h2>
+            <ProductCarousel />
+          </section>
           <Benefits coupons={coupons} usedToday={!!card.coupon_redeemed_today} rules={rules} />
           <Promotions card={card} />
           <nav className="sano__links">
