@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { BRAND } from '../config/brand';
 import { useApp } from '../lib/app-context';
 import { IconCard, IconClock, IconUser } from './Icons';
@@ -55,10 +55,10 @@ export function Page({ children, back, showcase }: { children: React.ReactNode; 
 
 export function BrandMark({ small = false }: { small?: boolean }) {
   return (
-    <div className={small ? 'brand brand--small' : 'brand'}>
+    <Link to="/" className={small ? 'brand brand--small' : 'brand'} aria-label="Ir al inicio">
       <img className="brand__img" src="/logo-hojas.svg" alt="" aria-hidden="true" style={{ height: small ? 26 : 32 }} />
       <img className="brand__img" src="/logo-sanobistro.svg" alt={BRAND.businessName} style={{ height: small ? 18 : 22 }} />
-    </div>
+    </Link>
   );
 }
 

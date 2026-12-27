@@ -17,6 +17,8 @@ export function Complete() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  const logout = async () => { await api.signOut(); await refresh(); nav('/', { replace: true }); };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const full = name.trim().replace(/\s+/g, ' ');
@@ -53,6 +55,7 @@ export function Complete() {
           <button className="btn btn--primary btn--block" disabled={busy}>{busy ? 'Guardando…' : card ? 'Guardar' : 'Crear mi tarjeta'}</button>
         </form>
         <p className="muted small center">Usamos tus datos solo para tu tarjeta de lealtad. <a href="/privacidad">Aviso de privacidad</a>.</p>
+        <button type="button" className="link" onClick={logout}>Cerrar sesión</button>
       </div>
     </Page>
   );
