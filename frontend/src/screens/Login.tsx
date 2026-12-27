@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BrandMark, ErrorNote, Page } from '../components/Layout';
 import { Showcase } from '../components/Showcase';
 import { GoogleG } from '../components/Icons';
-import { OTP_LENGTH } from '../config/brand';
+import { OTP_LENGTH, displayGroupName } from '../config/brand';
 import { api } from '../data';
 import { isEmail, resolveTheme } from '../domain/card';
 import { AppError } from '../domain/types';
@@ -105,7 +105,7 @@ export function Login() {
   return (
     <Page showcase={<Showcase group={previewGroup ? { name: previewGroup.group_name, prefix: previewGroup.prefix, theme: previewGroup.theme ?? null } : null} />} back={<Link to="/" className="back" aria-label="Volver">← Volver</Link>}>
       <div className="hero hero--tight auth">
-        <div className="auth__top"><BrandMark small />{previewGroup && <span className="badge">{previewGroup.group_name}</span>}</div>
+        <div className="auth__top"><BrandMark small />{previewGroup && <span className="badge">{displayGroupName(previewGroup.group_name, previewGroup.prefix)}</span>}</div>
         <h1 className="h2">Entra a tu tarjeta</h1>
         {session && !fromOAuth.current && (
           <div className="note note--info stack" role="status">

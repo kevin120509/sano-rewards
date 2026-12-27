@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { BRAND } from '../config/brand';
+import { BRAND, displayGroupName } from '../config/brand';
 import { useApp } from '../lib/app-context';
 import { IconCard, IconClock, IconUser } from './Icons';
 
@@ -26,7 +26,7 @@ export function AppShell() {
           <nav className="appbar__nav" aria-label="Navegación principal">
             {LINKS.map((l) => <NavLink key={l.to} to={l.to} className="appbar__link">{l.icon}<span>{l.label}</span></NavLink>)}
           </nav>
-          {card && <span className="badge appbar__badge">{card.group.name}</span>}
+          {card && <span className="badge appbar__badge">{displayGroupName(card.group.name, card.group.prefix)}</span>}
         </div>
       </header>
       <main className="shell__main"><Outlet /></main>

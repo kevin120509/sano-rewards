@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ErrorNote } from '../components/Layout';
 import { api } from '../data';
-import { PUSH_ENABLED } from '../config/brand';
+import { PUSH_ENABLED, displayGroupName } from '../config/brand';
 import { normalizePhone } from '../domain/card';
 import { AppError } from '../domain/types';
 import { disablePush, enablePush, pushEnabled, pushSupported } from '../lib/notifications';
@@ -48,7 +48,7 @@ export function Account() {
           <h3>Mi tarjeta</h3>
           <dl className="kv">
             <div><dt>Código</dt><dd><b>{card.code}</b></dd></div>
-            <div><dt>Grupo</dt><dd>{card.group.name}</dd></div>
+            <div><dt>Grupo</dt><dd>{displayGroupName(card.group.name, card.group.prefix)}</dd></div>
             <div><dt>Sellos</dt><dd>{card.journey_status === 'complete' ? 'Tarjeta completa · bebida gratis pendiente' : `${card.visits_count} de ${card.visits_goal}`}</dd></div>
             <div><dt>Cupones vigentes</dt><dd>{(card.coupons ?? []).filter((c) => c.status === 'available').length}</dd></div>
           </dl>

@@ -11,9 +11,9 @@ const require = createRequire(join(root, 'frontend', 'package.json'));
 const QRCode = require('qrcode');
 
 const PUBLIC_URL = 'https://sano-rewards-real.vercel.app';
-// Tokens reales de la tabla groups (iguales a frontend/src/config/brand.ts GROUP_LINKS).
+// Tokens reales de la tabla groups (conservar para los carteles existentes).
 const GROUPS = [
-  { slug: 'cliente-consentido', name: 'Cliente Consentido', prefix: 'C', token: '36e375ac5e8b41248fec2fb8381aadf4', color: '#2F7A22', tag: 'Cada visita suma. En la 8.ª, ¡te consentimos!' },
+  { slug: 'cliente-consentido', name: 'Familia Sano Bistro', prefix: 'C', token: '36e375ac5e8b41248fec2fb8381aadf4', color: '#2F7A22', tag: 'Cada visita suma. En la 8.ª, ¡te consentimos!' },
   { slug: 'estudiantes', name: 'Estudiantes', prefix: 'E', token: 'e101657ba8666bc38cfc0eecfe4b4999', color: '#D9620F', tag: 'Estudia con buen café. Tu tarea: venir 8 veces.' },
   { slug: 'gym', name: 'GYM', prefix: 'G', token: 'ffd5fe7003e90508ac02b7af0b51febf', color: '#111411', tag: 'Después del entreno, recarga con nosotros.' },
   { slug: 'ozon', name: 'OZON', prefix: 'O', token: 'a3ca72c546d60589eb71472ee63fdd4a', color: '#174F8C', tag: 'Un beneficio para el equipo OZON.' },

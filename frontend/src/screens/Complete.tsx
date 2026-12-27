@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { BrandMark, ErrorNote, Page } from '../components/Layout';
 import { Showcase } from '../components/Showcase';
 import { api } from '../data';
+import { displayGroupName } from '../config/brand';
 import { normalizePhone } from '../domain/card';
 import { AppError } from '../domain/types';
 import { pendingToken, useApp } from '../lib/app-context';
@@ -43,7 +44,7 @@ export function Complete() {
     <Page showcase={<Showcase group={previewGroup ? { name: previewGroup.group_name, prefix: previewGroup.prefix, theme: previewGroup.theme ?? null } : null} />}>
       <div className="hero hero--tight">
         <BrandMark small />
-        {previewGroup && <span className="badge">{previewGroup.group_name}</span>}
+        {previewGroup && <span className="badge">{displayGroupName(previewGroup.group_name, previewGroup.prefix)}</span>}
         <h1 className="h2">Casi listo</h1>
         <p className="lede">{card ? 'Solo falta tu teléfono para tener tu tarjeta completa.' : 'Dinos tu nombre y teléfono para armar tu tarjeta.'}</p>
         <form onSubmit={submit} className="stack">

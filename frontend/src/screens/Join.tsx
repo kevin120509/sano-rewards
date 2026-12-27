@@ -8,6 +8,7 @@ import { pendingToken, useApp } from '../lib/app-context';
 import type { GroupPublic } from '../domain/types';
 import { resolveTheme } from '../domain/card';
 import { GROUP_COPY } from '../domain/groupCopy';
+import { displayGroupName } from '../config/brand';
 
 /** Aterrizaje del QR de un grupo: muestra su diseño y guarda el token para el registro. */
 export function Join() {
@@ -43,11 +44,11 @@ export function Join() {
   const g = { name: group.group_name, prefix: group.prefix, theme: group.theme ?? null };
   const copy = GROUP_COPY[resolveTheme(g)];
   // En el grupo de empresa el resaltado lleva el nombre del grupo ("el equipo OZON").
-  const highlight = resolveTheme(g) === 'waves' ? `${copy.highlight} ${group.group_name}` : copy.highlight;
+  const highlight = resolveTheme(g) === 'waves' ? `${copy.highlight} ${displayGroupName(group.group_name, group.prefix)}` : copy.highlight;
   return (
     <Page showcase={<Showcase group={g} />}>
       <div className="hero join">
-        <div className="auth__top"><BrandMark /><span className="badge">{group.group_name}</span></div>
+        <div className="auth__top"><BrandMark /><span className="badge">{displayGroupName(group.group_name, group.prefix)}</span></div>
         <p className="join__eyebrow">{copy.eyebrow}</p>
         <h1 className="hero__title">{copy.title} <em>{highlight}</em></h1>
         <p className="lede">Crea tu tarjeta gratis en menos de un minuto: entra con <b>Google</b> o con tu <b>correo</b>.</p>
@@ -57,7 +58,7 @@ export function Join() {
         </ul>
         {already && card && card.group.name !== group.group_name && (
           <p className="note note--info" role="status">
-            Ya tienes tu tarjeta de <b>{card.group.name}</b> ({card.code}). Cada cuenta tiene un solo grupo, así que sigues en ese grupo con tus visitas.
+            Ya tienes tu tarjeta de <b>{displayGroupName(card.group.name, card.group.prefix)}</b> ({card.code}). Cada cuenta tiene un solo grupo, así que sigues en ese grupo con tus visitas.
           </p>
         )}
         {already
