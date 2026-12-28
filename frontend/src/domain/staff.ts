@@ -43,7 +43,7 @@ export interface StaffReceipt {
 }
 export interface ReviewItem extends StaffCoupon { customer: CustomerSummary }
 export interface ProgramSettings {
-  goal: number; stamp_min: number; bakery_min: number; coldfoam_min: number; drink_days: number; bakery_days: number; coldfoam_days: number;
+  goal: number; stamp_min: number; bakery_min: number; coldfoam_min: number; journey_days?: number; drink_days: number; bakery_days: number; coldfoam_days: number;
   drink_discount_id: string | null; bakery_discount_id: string | null; coldfoam_discount_id: string | null;
   promo_category_ids: string[]; dining_options_counted: string[] | null; updated_at: string;
 }

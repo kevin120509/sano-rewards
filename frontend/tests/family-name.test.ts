@@ -28,8 +28,10 @@ describe('Nombre público de Familia Sano Bistro', () => {
 
 it('el inicio público presenta solo Familia Sano Bistro y conserva el acceso por QR físico', () => {
   const html = renderToStaticMarkup(createElement(StaticRouter, { location: '/' }, createElement(Welcome)));
-  expect(html).toContain('Familia Sano Bistro');
-  expect(html).toContain('Escanea el QR que está en el local');
+  expect(html).toContain('Bienvenido a Familia<br/>Sano Bistro');
+  expect(html).toContain('Iniciar sesión');
+  expect(html).toContain('Crear mi cuenta gratis');
+  expect(html).not.toContain('jcard__grid');
   expect(html).not.toMatch(/Registro por grupo|Estudiantes|GYM|OZON|Cliente Consentido/);
   expect(html).not.toContain('/r/');
 });

@@ -1,6 +1,6 @@
 {
-  "name": "Sano Rewards · Familia Sano Bistro",
-  "short_name": "Sano Rewards",
+  "name": "Familia Sano Bistro",
+  "short_name": "Familia Sano Bistro",
   "description": "Tu tarjeta de cliente de Sano Bistro Café",
   "start_url": "/",
   "scope": "/",
@@ -9,5 +9,24 @@
   "background_color": "#FFF9EE",
   "theme_color": "#2F7A22",
   "lang": "es-MX",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }

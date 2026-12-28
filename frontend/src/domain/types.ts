@@ -26,6 +26,8 @@ export interface RewardReady {
 }
 
 export interface CardView {
+  status?: 'active' | 'blocked';
+  milestone_benefits?: { bakery: boolean; coldfoam: boolean };
   code: string;
   full_name: string;
   group: GroupInfo;
@@ -66,7 +68,7 @@ export interface Coupon {
 export interface Promotion { id: string; title: string; subtitle: string | null; image_url: string | null }
 export interface ProgramRules {
   goal: number; stamp_min: number; bakery_min: number; coldfoam_min: number;
-  drink_days: number; bakery_days: number; coldfoam_days: number;
+  journey_days?: number; drink_days: number; bakery_days: number; coldfoam_days: number;
 }
 
 export interface Profile {
@@ -77,6 +79,8 @@ export interface Profile {
 }
 
 export interface Session {
+  provider?: string;
+  passwordPromptDismissed?: boolean;
   userId: string;
   email: string | null;
 }

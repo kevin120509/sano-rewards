@@ -1,0 +1,305 @@
+Administración|Administration
+Encargado|Manager
+Caja|Cashier
+Resumen|Overview
+Clientes|Customers
+Programa|Program
+Productos|Products
+Mostrador|Counter
+Personal|Staff
+Panel|Dashboard
+Menú de administración|Administration menu
+Cerrar menú|Close menu
+Abrir menú|Open menu
+Programa de lealtad ·|Loyalty program ·
+Clientes registrados|Registered customers
+Nuevos en|New in
+Tarjetas completas|Completed cards
+Hoy|Today
+En|In
+Cupones ganados en|Coupons earned in
+ganados|earned
+Por canjear|Pending redemption
+Vigentes|Valid
+Para revisión|Needs review
+Ver detalle|View details
+Ver cliente|View customer
+Clientes por grupo|Customers by group
+Las ventas y los cobros se consultan en Loyverse. Aquí solo se ve el programa de lealtad.|Sales and payments are managed in Loyverse. This dashboard shows the loyalty program only.
+Cupones que ya se habían usado cuando se anuló la compra o el sello que los generó. Revisa con el cliente y márcalos como revisados en su ficha.|Coupons used before the purchase or stamp that earned them was voided. Review with the customer and mark them as reviewed in their record.
+cupón necesita|coupon needs
+cupones necesitan|coupons need
+revisión|review
+Cargando resumen…|Loading overview…
+Cargando cliente…|Loading customer…
+Nombre, correo, código o teléfono|Name, email, code or phone
+Todos los grupos|All groups
+No hay clientes con ese filtro.|No customers match this filter.
+Mostrando los 100 más recientes. Busca para afinar.|Showing the 100 most recent. Search to narrow results.
+Elige un cliente para ver su ficha.|Select a customer to view their record.
+Sin nombre|Unnamed
+Tarjeta suspendida|Card suspended
+Suspendida|Suspended
+Tarjeta activa|Active card
+Bebida pendiente|Drink pending
+Revisar|Review
+Esta tarjeta está suspendida: no puede sumar sellos ni canjear cupones.|This card is suspended: it cannot earn stamps or redeem coupons.
+Beneficio en caja:|Counter benefit:
+Completa|Complete
+Ya tiene sello|Stamp earned
+Sin sello|No stamp
+Cupones|Coupons
+Ninguno|None
+Cupón hoy|Coupon today
+Ya usó uno|Already used one
+Puede usar uno|One may be used
+Cupones disponibles|Available coupons
+No tiene cupones por ahora.|No coupons available yet.
+· vence el|· expires
+Canjear|Redeem
+Sí, canjear|Yes, redeem
+¿Agregar el sello de hoy a|Add today's stamp to
+? Úsalo solo si la compra fue de $65 o más y no se registró sola.|? Only use this if the purchase was $65 or more and wasn't automatically recorded.
+Sí, agregar|Yes, add
+Tarjeta completa: canjea la bebida|Card complete: redeem the drink
+Ya tiene su sello de hoy|Today's stamp already earned
++1 sello manual|+1 manual stamp
+Lo normal: escribe el código del cliente en la nota del ticket de Loyverse y aplica ahí el descuento del cupón. El sello y el canje se registran solos en menos de un minuto.|Normally enter the customer's code in the Loyverse receipt note and apply the coupon discount there. Stamps and redemptions are recorded automatically in under a minute.
+Herramientas de administración|Administration tools
+Motivo obligatorio|Reason required
+Motivo (obligatorio)|Reason (required)
+Nota (opcional)|Note (optional)
+¿Reactivar esta tarjeta?|Reactivate this card?
+¿Suspender esta tarjeta? Se conservarán visitas y cupones; no podrá acumular ni canjear.|Suspend this card? Visits and coupons will be retained; earning and redemption will be disabled.
+Sí, reactivar|Yes, reactivate
+Sí, suspender|Yes, suspend
+Reactivar tarjeta|Reactivate card
+Suspender tarjeta|Suspend card
+Dar cupón a mano|Issue coupon manually
+Dar|Issue
+Cambiar grupo|Change group
+Conserva su número, sus sellos y cupones; solo cambia la letra del código.|The number, stamps and coupons stay the same; only the code letter changes.
+Compras recientes (Loyverse)|Recent purchases (Loyverse)
+ · pagó ${0}| · paid ${0}
+Anular compra|Void purchase
+Sellos recientes|Recent stamps
+Todavía no tiene sellos.|No stamps yet.
+Cupones anteriores|Past coupons
+Canjeado {0}{1}|Redeemed {0}{1}
+Marcar revisado|Mark reviewed
+Sello agregado. Lleva {0} de {1}.{2}|Stamp added. They have {0} of {1}.{2}
+ ¡Completó su tarjeta! Su bebida gratis se puede canjear desde mañana.| Card complete! Their free drink can be redeemed from tomorrow.
+Su tarjeta ya está completa: primero debe canjear su bebida gratis.|The card is complete: redeem the free drink first.
+Ya tenía su sello de hoy. No se agregó otro.|Today's stamp was already earned. No additional stamp was added.
+Sello quitado.|Stamp removed.
+Compra anulada: se quitaron su sello y los cupones que no se habían usado. Si alguno ya se usó, quedó marcado para revisión.|Purchase voided: its stamp and unused coupons were removed. Any already redeemed coupon was flagged for review.
+Cupón quitado.|Coupon removed.
+Se dio el cupón de {0}.|The {0} coupon was issued.
+Marcado como revisado.|Marked as reviewed.
+Tarjeta suspendida; historial conservado.|Card suspended; history retained.
+Tarjeta reactivada.|Card reactivated.
+Ahora es del grupo {0}. Su código nuevo es {1}.|Now in the {0} group. Their new code is {1}.
+Cupón canjeado. Aplica el descuento en Loyverse con el código del cliente en la nota.|Coupon redeemed. Apply the discount in Loyverse with the customer's code in the note.
+Ese cupón ya no está disponible.|That coupon is no longer available.
+Ese cupón ya venció.|That coupon has expired.
+La bebida se puede canjear desde el día siguiente a que se ganó.|The drink can be redeemed starting the day after it was earned.
+Hoy ya canjeó un cupón. Solo se permite uno por día; los demás siguen disponibles.|A coupon was already redeemed today. Only one is allowed per day; the others remain available.
+Hoy ✓|Today ✓
+cupón|coupon
+cupones|coupons
+cliente|customer
+clientes|customers
+tarjeta completa|card complete
+recorrido anterior|previous journey
+Manual|Manual
+Sin visitas|No visits
+Grupos y convenios|Groups and partnerships
++ Nuevo grupo|+ New group
+Cada grupo tiene su propio QR y su letra en el código. Por ahora todos los grupos tienen las mismas reglas y el mismo diseño de tarjeta; los beneficios especiales de cada convenio se definirán después.|Each group has its own QR code and code letter. All groups currently use the same rules and card design; special partnership benefits will be defined later.
+Cargando grupos…|Loading groups…
+Beneficio en caja|Counter benefit
+Mensaje|Message
+Descargar QR|Download QR
+El QR actual de “|The current QR for “
+” dejará de funcionar y habrá que imprimir el nuevo. ¿Seguir?|” will stop working and must be reprinted. Continue?
+Sí, generar nuevo|Yes, generate new
+Generar un QR nuevo (anula el actual)|Generate a new QR (invalidates current)
+Grupo “{0}” creado. Ya puedes descargar su QR.|Group “{0}” created. You can download its QR.
+Grupo “{0}” guardado.|Group “{0}” saved.
+Escribe el nombre del grupo.|Enter the group name.
+La letra debe ser una sola letra (A-Z).|The code must be a single letter (A-Z).
+Esa letra ya la usa otro grupo.|Another group already uses that letter.
+Editar “{0}”|Edit “{0}”
+Nuevo grupo|New group
+Ej. Gimnasio Fit|E.g. Fit Gym
+Letra del código|Code letter
+No se cambia porque ya hay clientes con esta letra.|Cannot change because customers already use this letter.
+Ya usadas: {0}|Already used: {0}
+Todas las tarjetas usan el diseño Sano.|All cards use the Sano design.
+Diseño de la tarjeta|Card design
+Beneficio que ve la caja|Benefit shown at checkout
+Mensaje de bienvenida|Welcome message
+Lo ve el cliente al escanear el QR|Shown to customers when scanning the QR
+Activo (si lo pausas, su QR deja de registrar clientes nuevos)|Active (pausing disables new registration through its QR)
+Clásico (verde)|Classic (green)
+Deportivo (negro)|Sport (black)
+Cuaderno (naranja)|Notebook (orange)
+Olas (azul)|Waves (blue)
+General|General
+Pausado|Paused
+Reglas, cupones y promociones del|Rules, coupons and promotions for the
+programa de lealtad|loyalty program
+Reglas vigentes|Current rules
+Recorrido|Journey
+30 días|30 days
+vigencia independiente de cupones|independent of coupon validity
+1 por día|1 per day
+vence en|expires in
+solo bienvenida, primer sello|welcome only, first stamp
+Más de $|Over $
+cuarta visita|fourth visit
+por cliente|per customer
+Para cambiar montos o vigencias, pídelo a CODIA.|Ask CODIA to change amounts or expiry periods.
+1. Descuentos de Loyverse para cada cupón|1. Loyverse discounts for each coupon
+Crea en Loyverse un descuento para cada cupón y elígelo aquí. Cuando el mesero lo aplique en un ticket con el código del cliente, el cupón se marca como usado solo.|Create a Loyverse discount for each coupon and select it here. When staff apply it to a receipt with the customer code, the coupon is automatically marked as used.
+— Sin elegir —|— Not selected —
+Falta elegir:|Still to select:
+. Mientras tanto ese cupón solo se puede canjear desde el Mostrador.|. Until then, the coupon can only be redeemed at the counter.
+¿No aparece? Los descuentos nuevos de Loyverse llegan solos en unos 5 minutos.|Not showing? New Loyverse discounts arrive automatically in about five minutes.
+2. Paquetes y promociones|2. Bundles and promotions
+Marca la categoría de Loyverse donde están tus paquetes y promociones. Esos productos sí dan sello, pero no cuentan para los $|Select the Loyverse category containing bundles and promotions. These products earn stamps but do not count toward the $
+de panadería ni los $|pastry threshold or the $
+de cold foam. Los productos con descuento tampoco cuentan.|cold foam threshold. Discounted products do not count either.
+Aún no llegan las categorías de Loyverse (se actualizan cada 5 minutos).|Loyverse categories have not arrived yet (updated every 5 minutes).
+3. Tipos de pedido que participan|3. Eligible order types
+Los pedidos de plataformas de reparto, catering y eventos no participan.|Delivery platform, catering and event orders are excluded.
+Todos participan|All are eligible
+Solo los que marque|Only selected types
+Aparecerán aquí cuando lleguen tickets con tipo de pedido.|Order types appear here when receipts include them.
+Guardar configuración|Save settings
+Guardado. Las compras nuevas ya usan esta configuración.|Saved. New purchases now use these settings.
++ Nuevo producto|+ New product
+Los productos visibles aparecen en tu tarjeta. Recomendamos 1080 × 1350 px (4:5). Elige JPG, PNG, WebP o AVIF de hasta 25 MB y se optimiza automáticamente antes de guardar.|Visible products appear on the customer card. Recommended: 1080 × 1350 px (4:5). Choose JPG, PNG, WebP or AVIF up to 25 MB; images are automatically optimized before saving.
+Título|Title
+Nombre del producto|Product name
+Descripción breve|Short description
+Descripción breve o precio|Short description or price
+Quitar foto|Remove photo
+Optimizando foto…|Optimizing photo…
+Cambiar foto|Change photo
+Elegir foto|Choose photo
+Orden|Order
+Foto optimizada:|Optimized photo:
+Vista previa del producto|Product preview
+Aún no hay productos de temporada.|No seasonal products yet.
+oculta|hidden
+Buscar cliente|Search customer
+Código (C-1234), nombre o teléfono|Code (C-1234), name or phone
+Escanear QR|Scan QR
+Escanea el QR de la tarjeta o escribe al menos 2 letras. Para el código basta con los 4 números.|Scan the card QR or type at least two letters. For the code, the four digits are enough.
+No se encontró a nadie con eso.|No matching customer found.
+Busca a un cliente para ver su tarjeta.|Search for a customer to view their card.
+No se pudo abrir la cámara. Da permiso de cámara al navegador o escribe el código del cliente.|Could not open the camera. Allow camera access or enter the customer code.
+Escanear QR del cliente|Scan customer QR
+Apunta al QR de la tarjeta del cliente|Point the camera at the customer's card QR
+Error desconocido|Unknown error
+Este QR no es válido o ya no está activo|This QR code is invalid or no longer active
+Inicia sesión para continuar|Sign in to continue
+Revisa tu número de teléfono|Check your phone number
+Ese teléfono ya está registrado en otra cuenta. Entra con esa cuenta o usa otro número.|This phone is registered to another account. Sign in with that account or use another number.
+Espera {0} segundos para pedir otro código.|Wait {0} seconds before requesting another code.
+Demasiados intentos. Espera un momento y vuelve a probar.|Too many attempts. Wait a moment and try again.
+El código no es válido o ya venció|The code is invalid or has expired
+Sin conexión. Revisa tu internet.|Offline. Check your internet connection.
+Tu cuenta no tiene permiso para esto.|Your account is not authorized for this.
+Tu correo todavía no está confirmado. Usa el código de confirmación o solicita un acceso por correo.|Your email is not confirmed. Use the confirmation code or request email access.
+Correo o contraseña incorrectos|Incorrect email or password
+La nueva contraseña debe ser distinta a la anterior.|Your new password must be different from the previous one.
+El enlace venció. Pide otro correo para cambiar tu contraseña.|The link expired. Request another email to change your password.
+Inicia sesión|Sign in
+Elige una imagen (JPG o PNG).|Choose a JPG or PNG image.
+La imagen pesa más de 3 MB. Usa una más ligera.|The image is larger than 3 MB. Choose a smaller photo.
+Tu cuenta no tiene permiso para subir imágenes.|Your account cannot upload images.
+No se pudo subir la imagen.|Could not upload the image.
+La imagen no tiene dimensiones válidas.|The image dimensions are invalid.
+Elige una foto JPG, PNG, WebP o AVIF.|Choose a JPG, PNG, WebP or AVIF photo.
+El archivo debe pesar entre 1 byte y 25 MB.|The file must be between 1 byte and 25 MB.
+No se pudo convertir la imagen.|Could not convert the image.
+No se pudo abrir la foto. Prueba con JPG o PNG.|Could not open the photo. Try JPG or PNG.
+Tu navegador no puede procesar esta imagen.|Your browser cannot process this image.
+No se pudo generar una foto compatible.|Could not generate a compatible photo.
+No se pudo reducir la foto a menos de 3 MB. Prueba otra.|Could not reduce the photo below 3 MB. Try another.
+¡Tu premio está listo!|Your reward is ready!
+Tu recompensa por visitarnos|Your reward for visiting us
+Tienes {0} premios. |You have {0} rewards. 
+Pídelo en caja en tu próxima visita: el mesero lo aplica a tu cuenta.|Ask at the counter on your next visit: staff will apply it to your account.
+¡Juntaste tus 7 sellos!|You collected all 7 stamps!
+Ya puedes canjear|You can now redeem
+Pídela|Ask for it
+desde mañana|from tomorrow
+en tu siguiente visita: dile al mesero tu código|on your next visit: tell staff your code
+. Tienes 30 días para canjearla.|. You have 30 days to redeem it.
+¡Entendido!|Got it!
+¡Lo lograste!|You did it!
+¡En tu próxima visita es tuyo!|It's yours on your next visit!
+¡Ya casi lo tienes!|You're almost there!
+Cada visita te acerca a tu premio|Every visit gets you closer to your reward
+Tarjeta {0} de {1}|Card {0} of {1}
+Copiar código {0}|Copy code {0}
+¡Código copiado!|Code copied!
+Díctalo al mesero al pagar|Tell staff your code when paying
+Visita {0}: {1}|Visit {0}: {1}
+Visita {0}{1}|Visit {0}{1}
+Programa {0}|{0} program
+Regístrate y forma parte de la|Sign up and become part of the
+1 sello por compra de $65 o más (1 al día)|1 stamp per purchase of $65 or more (1 per day)
+Cupones extra de panadería y cold foam|Extra pastry and cold foam coupons
+Tarjeta para estudiantes|Student card
+Estudia con buen café y|Study with great coffee and
+Crear mi tarjeta de estudiante|Create my student card
+Tarjeta GYM|GYM card
+Después del entreno,|After your workout,
+Crear mi tarjeta GYM|Create my GYM card
+Beneficio para colaboradores|Employee benefit
+Un beneficio exclusivo para|An exclusive benefit for
+El navegador no pudo crear la imagen.|Your browser could not create the image.
+Escanea y saca tu tarjeta de lealtad|Scan and get your loyalty card
+un premio de cortesía|a complimentary reward
+Válida por 30 días · 1 visita por día · Personal e intransferible|Valid for 30 days · 1 visit per day · Non-transferable
+Cerrando…|Signing out…
+Cerrando.|Signing out…
+Cargando.|Loading…
+Guardando.|Saving…
+Creando.|Creating…
+Confirmando.|Confirming…
+Enviando.|Sending…
+Buscando.|Searching…
+Optimizando foto.|Optimizing photo…
+Cargando cliente.|Loading customer…
+Cargando resumen.|Loading overview…
+Cargando grupos.|Loading groups…
+Verificando tu enlace.|Verifying your link…
+Cargando tu invitación.|Loading your invitation…
+Hoy, {0}|Today, {0}
+Ayer, {0}|Yesterday, {0}
+{0} cliente|{0} customer
+{0} clientes|{0} customers
+{0} cupón|{0} coupon
+{0} cupones|{0} coupons
+{0}/{1} sellos|{0}/{1} stamps
+ · pausado| · paused
+ · Pausado| · Paused
+ · General| · General
+ · oculta| · hidden
+ · recorrido anterior| · previous journey
+Ej. F|E.g. F
+Ej. 10% en bebidas presentando credencial|E.g. 10% off drinks with ID
+tucorreo@ejemplo.com|you@example.com
+Registra tu visita y en la|Record your visit and on the
+recibe|receive
+Te|You
+de|of
+visitas.|visits.
+Familia Sano Bistro|Sano Bistro Family
+Reenviar código en {0} s|Resend code in {0} s
+Cambiar contraseña|Change password

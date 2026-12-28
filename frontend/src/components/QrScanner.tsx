@@ -1,3 +1,4 @@
+import { useLocale, tr } from '../lib/i18n';
 import jsQR from 'jsqr';
 import { useEffect, useRef, useState } from 'react';
 
@@ -8,6 +9,7 @@ type Detector = { detect: (src: CanvasImageSource) => Promise<{ rawValue: string
  * Usa el lector nativo del navegador si existe (Chrome/Android) y si no, jsQR (iPhone, otros).
  */
 export function QrScanner({ onResult, onClose }: { onResult: (text: string) => void; onClose: () => void }) {
+  useLocale();
   const video = useRef<HTMLVideoElement>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -55,7 +57,7 @@ export function QrScanner({ onResult, onClose }: { onResult: (text: string) => v
         await video.current.play();
         tick();
       } catch {
-        setErr('No se pudo abrir la cámara. Da permiso de cámara al navegador o escribe el código del cliente.');
+        setErr(tr("No se pudo abrir la cámara. Da permiso de cámara al navegador o escribe el código del cliente."));
       }
     })();
 
@@ -67,12 +69,12 @@ export function QrScanner({ onResult, onClose }: { onResult: (text: string) => v
   }, [onResult]);
 
   return (
-    <div className="qrscan" role="dialog" aria-modal="true" aria-label="Escanear QR del cliente">
+    <div className="qrscan" role="dialog" aria-modal="true" aria-label={tr("Escanear QR del cliente")}>
       <div className="qrscan__box">
-        <p className="qrscan__title">Apunta al QR de la tarjeta del cliente</p>
-        {err ? <p className="note note--error" role="alert">{err}</p>
+        <p className="qrscan__title">{tr("Apunta al QR de la tarjeta del cliente")}</p>
+        {err ? <p className="note note--error" role="alert">{tr(err)}</p>
           : <div className="qrscan__frame"><video ref={video} muted playsInline /></div>}
-        <button type="button" className="btn btn--ghost" onClick={onClose}>Cancelar</button>
+        <button type="button" className="btn btn--ghost" onClick={onClose}>{tr("Cancelar")}</button>
       </div>
     </div>
   );

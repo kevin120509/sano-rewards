@@ -1,3 +1,4 @@
+import { useLocale, tr } from '../../lib/i18n';
 import { useEffect, useState } from 'react';
 import { api } from '../../data';
 import { CUSTOMER_SKIN } from '../../domain/themes';
@@ -11,6 +12,7 @@ const empty: GroupInput = { id: null, name: '', prefix: '', theme: 'classic', be
 
 /** Grupos / convenios (dueña): crear, editar, premio de Loyverse y QR para imprimir. */
 export function AdminGroups() {
+  useLocale();
   const [groups, setGroups] = useState<AdminGroup[] | null>(null);
   const [discounts, setDiscounts] = useState<Discount[]>([]);
   const [edit, setEdit] = useState<GroupInput | null>(null);
@@ -30,21 +32,21 @@ export function AdminGroups() {
   };
 
   const saved = async (g: AdminGroup, isNew: boolean) => {
-    setEdit(null); setMsg(isNew ? `Grupo “${g.name}” creado. Ya puedes descargar su QR.` : `Grupo “${g.name}” guardado.`);
+    setEdit(null); setMsg(isNew ? tr("Grupo “{0}” creado. Ya puedes descargar su QR.",g.name) : tr("Grupo “{0}” guardado.",g.name));
     await load();
   };
 
   return (
     <div className="sp-page">
       <div className="sp-titlebar">
-        <h1 className="sp-title">Grupos y convenios</h1>
-        {!edit && <button className="btn btn--primary" onClick={() => { setMsg(null); setEdit({ ...empty }); }}>+ Nuevo grupo</button>}
+        <h1 className="sp-title">{tr("Grupos y convenios")}</h1>
+        {!edit && <button className="btn btn--primary" onClick={() => { setMsg(null); setEdit({ ...empty }); }}>{tr("+ Nuevo grupo")}</button>}
       </div>
-      <p className="muted sp-small">Cada grupo tiene su propio QR y su letra en el código. Por ahora todos los grupos tienen las mismas reglas y el mismo diseño de tarjeta; los beneficios especiales de cada convenio se definirán después.</p>
-      {err && <p className="note note--error" role="alert">{err}</p>}
-      {msg && <p className="note sp-note-ok" role="status">{msg}</p>}
+      <p className="muted sp-small">{tr("Cada grupo tiene su propio QR y su letra en el código. Por ahora todos los grupos tienen las mismas reglas y el mismo diseño de tarjeta; los beneficios especiales de cada convenio se definirán después.")}</p>
+      {err && <p className="note note--error" role="alert">{tr(err)}</p>}
+      {msg && <p className="note sp-note-ok" role="status">{tr(msg)}</p>}
       {edit && <GroupForm value={edit} discounts={discounts} groups={groups ?? []} onCancel={() => setEdit(null)} onSaved={saved} />}
-      {groups === null ? <p className="muted">Cargando grupos…</p> : (
+      {groups === null ? <p className="muted">{tr("Cargando grupos…")}</p> : (
         <div className="sp-groups">
           {groups.map((g) => <GroupCard key={g.id} g={g} onEdit={() => startEdit(g)} onToken={load} />)}
         </div>
@@ -54,6 +56,7 @@ export function AdminGroups() {
 }
 
 function GroupCard({ g, onEdit, onToken }: { g: AdminGroup; onEdit(): void; onToken(): void }) {
+  useLocale();
   const [qr, setQr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmNew, setConfirmNew] = useState(false);
@@ -73,30 +76,30 @@ function GroupCard({ g, onEdit, onToken }: { g: AdminGroup; onEdit(): void; onTo
         <span className="sp-group__letter" style={{ background: color }}>{g.prefix}</span>
         <div>
           <h3>{g.name}</h3>
-          <p className="muted sp-small">{THEME_LABELS[g.theme ?? 'classic']} · {g.customers} cliente{g.customers === 1 ? '' : 's'}{g.is_default ? ' · General' : ''}{g.active ? '' : ' · Pausado'}</p>
+          <p className="muted sp-small">{THEME_LABELS[g.theme ?? 'classic']} · {g.customers}{" "+tr("cliente")}{g.customers === 1 ? '' : 's'}{g.is_default ? ' · General' : ''}{g.active ? '' : ' · Pausado'}</p>
         </div>
       </header>
       <dl className="sp-group__kv">
-        <div><dt>Beneficio en caja</dt><dd>{g.benefit || <span className="muted">—</span>}</dd></div>
-        <div><dt>Mensaje</dt><dd>{g.welcome_message || <span className="muted">—</span>}</dd></div>
+        <div><dt>{tr("Beneficio en caja")}</dt><dd>{g.benefit || <span className="muted">—</span>}</dd></div>
+        <div><dt>{tr("Mensaje")}</dt><dd>{g.welcome_message || <span className="muted">—</span>}</dd></div>
       </dl>
       <div className="sp-group__qr">
         {qr && <img src={qr} alt={`QR del grupo ${g.name}`} width={120} height={120} />}
         <div className="stack">
-          <button className="btn btn--primary" onClick={download} disabled={!g.active}>Descargar QR</button>
-          <button className="btn btn--ghost" onClick={onEdit}>Editar</button>
+          <button className="btn btn--primary" onClick={download} disabled={!g.active}>{tr("Descargar QR")}</button>
+          <button className="btn btn--ghost" onClick={onEdit}>{tr("Editar")}</button>
         </div>
       </div>
       {confirmNew ? (
         <div className="sp-confirm">
-          <span>El QR actual de “{g.name}” dejará de funcionar y habrá que imprimir el nuevo. ¿Seguir?</span>
-          <button className="chip sp-chip-danger" disabled={busy} onClick={newToken}>Sí, generar nuevo</button>
-          <button className="chip" disabled={busy} onClick={() => setConfirmNew(false)}>Cancelar</button>
+          <span>{tr("El QR actual de “")}{g.name}{tr("” dejará de funcionar y habrá que imprimir el nuevo. ¿Seguir?")}</span>
+          <button className="chip sp-chip-danger" disabled={busy} onClick={newToken}>{tr("Sí, generar nuevo")}</button>
+          <button className="chip" disabled={busy} onClick={() => setConfirmNew(false)}>{tr("Cancelar")}</button>
         </div>
       ) : (
-        <button className="sp-link-danger sp-small" onClick={() => setConfirmNew(true)}>Generar un QR nuevo (anula el actual)</button>
+        <button className="sp-link-danger sp-small" onClick={() => setConfirmNew(true)}>{tr("Generar un QR nuevo (anula el actual)")}</button>
       )}
-      {err && <p className="note note--error" role="alert">{err}</p>}
+      {err && <p className="note note--error" role="alert">{tr(err)}</p>}
     </article>
   );
 }
@@ -104,6 +107,7 @@ function GroupCard({ g, onEdit, onToken }: { g: AdminGroup; onEdit(): void; onTo
 function GroupForm({ value, groups, onCancel, onSaved }: {
   value: GroupInput; discounts: Discount[]; groups: AdminGroup[]; onCancel(): void; onSaved(g: AdminGroup, isNew: boolean): void;
 }) {
+  useLocale();
   const [f, setF] = useState<GroupInput>(value);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -114,9 +118,9 @@ function GroupForm({ value, groups, onCancel, onSaved }: {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setErr(null);
-    if (f.name.trim().length < 2) { setErr('Escribe el nombre del grupo.'); return; }
-    if (!/^[A-Za-z]$/.test(f.prefix.trim())) { setErr('La letra debe ser una sola letra (A-Z).'); return; }
-    if (usedLetters.includes(f.prefix.trim().toUpperCase())) { setErr('Esa letra ya la usa otro grupo.'); return; }
+    if (f.name.trim().length < 2) { setErr(tr("Escribe el nombre del grupo.")); return; }
+    if (!/^[A-Za-z]$/.test(f.prefix.trim())) { setErr(tr("La letra debe ser una sola letra (A-Z).")); return; }
+    if (usedLetters.includes(f.prefix.trim().toUpperCase())) { setErr(tr("Esa letra ya la usa otro grupo.")); return; }
     setBusy(true);
     try { onSaved(await api.adminSaveGroup({ ...f, prefix: f.prefix.trim().toUpperCase() }), f.id === null); }
     catch (ex) { setErr(errMsg(ex)); }
@@ -125,19 +129,19 @@ function GroupForm({ value, groups, onCancel, onSaved }: {
 
   return (
     <form className="sp-card sp-form" onSubmit={submit}>
-      <h2 className="sp-h2">{f.id ? `Editar “${value.name}”` : 'Nuevo grupo'}</h2>
+      <h2 className="sp-h2">{f.id ? tr("Editar “{0}”",value.name) : tr("Nuevo grupo")}</h2>
       <div className="sp-form__grid">
-        <label className="field"><span>Nombre</span><input value={f.name} onChange={(e) => set('name', e.target.value)} placeholder="Ej. Gimnasio Fit" maxLength={40} /></label>
-        <label className="field"><span>Letra del código</span>
+        <label className="field"><span>{tr("Nombre")}</span><input value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={tr("Ej. Gimnasio Fit")} maxLength={40} /></label>
+        <label className="field"><span>{tr("Letra del código")}</span>
           <input value={f.prefix} onChange={(e) => set('prefix', e.target.value.slice(-1).toUpperCase())} maxLength={1} disabled={letterLocked} placeholder="Ej. F" />
-          <small className="muted">{letterLocked ? 'No se cambia porque ya hay clientes con esta letra.' : `Ya usadas: ${usedLetters.join(', ') || '—'}`}</small>
+          <small className="muted">{letterLocked ? tr("No se cambia porque ya hay clientes con esta letra.") : tr("Ya usadas: {0}",usedLetters.join(', ') || '—')}</small>
         </label>
       </div>
       {CUSTOMER_SKIN === 'sano' ? (
-        <p className="muted">Todas las tarjetas usan el diseño Sano.</p>
+        <p className="muted">{tr("Todas las tarjetas usan el diseño Sano.")}</p>
       ) : (
         <fieldset className="sp-themes">
-          <legend>Diseño de la tarjeta</legend>
+          <legend>{tr("Diseño de la tarjeta")}</legend>
           {(Object.keys(THEME_LABELS) as ThemeKey[]).map((t) => (
             <label key={t} className={`sp-theme ${f.theme === t ? 'sp-theme--on' : ''}`}>
               <input type="radio" name="theme" checked={f.theme === t} onChange={() => set('theme', t)} />
@@ -147,15 +151,15 @@ function GroupForm({ value, groups, onCancel, onSaved }: {
           ))}
         </fieldset>
       )}
-      <label className="field"><span>Beneficio que ve la caja</span><input value={f.benefit} onChange={(e) => set('benefit', e.target.value)} placeholder="Ej. 10% en bebidas presentando credencial" maxLength={120} /></label>
-      <label className="field"><span>Mensaje de bienvenida</span><textarea rows={2} value={f.welcome} onChange={(e) => set('welcome', e.target.value)} placeholder="Lo ve el cliente al escanear el QR" maxLength={200} /></label>
+      <label className="field"><span>{tr("Beneficio que ve la caja")}</span><input value={f.benefit} onChange={(e) => set('benefit', e.target.value)} placeholder="Ej. 10% en bebidas presentando credencial" maxLength={120} /></label>
+      <label className="field"><span>{tr("Mensaje de bienvenida")}</span><textarea rows={2} value={f.welcome} onChange={(e) => set('welcome', e.target.value)} placeholder={tr("Lo ve el cliente al escanear el QR")} maxLength={200} /></label>
       {!current?.is_default && (
-        <label className="sp-check"><input type="checkbox" checked={f.active} onChange={(e) => set('active', e.target.checked)} /> Activo (si lo pausas, su QR deja de registrar clientes nuevos)</label>
+        <label className="sp-check"><input type="checkbox" checked={f.active} onChange={(e) => set('active', e.target.checked)} />{" "+tr("Activo (si lo pausas, su QR deja de registrar clientes nuevos)")}</label>
       )}
-      {err && <p className="note note--error" role="alert">{err}</p>}
+      {err && <p className="note note--error" role="alert">{tr(err)}</p>}
       <div className="sp-actions">
-        <button className="btn btn--primary" disabled={busy}>{busy ? 'Guardando…' : 'Guardar'}</button>
-        <button type="button" className="btn btn--ghost" disabled={busy} onClick={onCancel}>Cancelar</button>
+        <button className="btn btn--primary" disabled={busy}>{busy ? tr("Guardando…") : tr("Guardar")}</button>
+        <button type="button" className="btn btn--ghost" disabled={busy} onClick={onCancel}>{tr("Cancelar")}</button>
       </div>
     </form>
   );

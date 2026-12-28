@@ -1,3 +1,4 @@
+import { useLocale, tr } from '../lib/i18n';
 import { formatDateTime, formatDayMonth, stampTilt, stampsFor } from '../domain/card';
 import type { ThemeKey } from '../domain/types';
 import { Drink, StampIcon } from './Icons';
@@ -16,6 +17,7 @@ interface Props {
 
 /** Casillas como en la tarjeta física: círculos claros; las visitas quedan "selladas" con tinta. */
 export function StampGrid({ visits, goal, theme, rewardReady = false, dates = [], fresh = [] }: Props) {
+  useLocale();
   const stamps = stampsFor({ visits_count: visits, visits_goal: goal });
   return (
     <ol className="stamps" data-count={stamps.length} aria-label={`${visits} de ${goal} visitas`}>
@@ -25,8 +27,8 @@ export function StampGrid({ visits, goal, theme, rewardReady = false, dates = []
         const date = s.filled ? dates[s.index - 1] : undefined;
         const cls = ['stamp', s.filled && 'stamp--on', s.isGift && 'stamp--gift', last && !isFresh && 'stamp--last', isFresh && 'stamp--fresh', s.isGift && (rewardReady || s.filled) && 'stamp--won', date && 'stamp--dated'].filter(Boolean).join(' ');
         return (
-          <li key={s.index} className={cls} title={date ? `Visita ${s.index}: ${formatDateTime(date)}` : undefined}
-              aria-label={s.isGift ? 'Premio' : `Visita ${s.index}${s.filled ? ` registrada${date ? ` el ${formatDateTime(date)}` : ''}` : ''}`}>
+          <li key={s.index} className={cls} title={date ? tr("Visita {0}: {1}",s.index,formatDateTime(date)) : undefined}
+              aria-label={s.isGift ? tr("Premio") : tr("Visita {0}{1}",s.index,s.filled ? ` registrada${date ? ` el ${formatDateTime(date)}` : ''}` : '')}>
             {s.isGift ? (
               <span className="stamp__gift"><Drink size={34} /></span>
             ) : s.filled ? (

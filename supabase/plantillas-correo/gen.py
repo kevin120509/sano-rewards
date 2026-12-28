@@ -8,7 +8,7 @@ def shell(t, inner):
 <div style="max-width:480px;margin:0 auto;background:{t['card']};border-radius:18px;overflow:hidden;border:1px solid {t['border']}">
 <div style="background:{t['head']};background:{t['headg']};padding:22px 24px;color:{t['headink']}">
 <div style="font-family:{t['font']};font-size:26px;font-weight:bold;line-height:1;{up}">sano bistro</div>
-<div style="font-size:11px;letter-spacing:4px;margin-top:6px">CAFÉ · SANO REWARDS · {t['tag']}</div>
+<div style="font-size:11px;letter-spacing:4px;margin-top:6px">CAFÉ · FAMILIA SANO BISTRO</div>
 </div>
 <div style="padding:26px 24px 8px">{inner}</div>
 <div style="padding:14px 24px 22px;border-top:1px solid {t['border']};font-size:12px;color:{t['muted']};text-align:center">{t['line']}<br>Sano Bistro Café · @sanobistro · 999 530 5545</div>
@@ -21,7 +21,7 @@ def code_inner(t):
 <p style="font-size:14px;line-height:1.5;color:{t['muted']};margin:0 0 18px">Escríbelo en la app. Vence en una hora. Si no pediste este código, ignora este correo.</p>'''
 
 def confirm_inner(t):
-    return f'''<p style="font-size:17px;margin:0 0 10px">¡Bienvenido a Sano Rewards!</p>
+    return f'''<p style="font-size:17px;margin:0 0 10px">¡Bienvenido a Familia Sano Bistro!</p>
 <p style="font-size:15px;line-height:1.5;margin:0 0 18px">Confirma tu correo para activar tu tarjeta.</p>
 <div style="text-align:center;margin:0 0 16px"><a href="{{{{ .ConfirmationURL }}}}" style="display:inline-block;background:{t['head']};color:{t['headink']};text-decoration:none;font-weight:bold;font-size:16px;border-radius:999px;padding:14px 28px">Confirmar mi correo</a></div>
 <p style="font-size:14px;line-height:1.5;color:{t['muted']};margin:0 0 6px;text-align:center">O escribe este código en la app:</p>

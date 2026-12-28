@@ -1,21 +1,22 @@
+import { tr, dateLocale } from './i18n';
 /** Fechas del panel siempre en hora de Yucatán, sin importar el reloj del dispositivo. */
 const TZ = 'America/Merida';
 
 export const fmtDateTime = (iso: string): string =>
-  new Date(iso).toLocaleString('es-MX', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  new Date(iso).toLocaleString(dateLocale(), { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 
 export const fmtDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString('es-MX', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric' });
+  new Date(iso).toLocaleDateString(dateLocale(), { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric' });
 
 export const fmtRelativeDay = (iso: string | null): string => {
-  if (!iso) return 'Sin visitas';
+  if (!iso) return tr('Sin visitas');
   const d = new Date(iso);
   const key = (x: Date) => x.toLocaleDateString('en-CA', { timeZone: TZ });
   const today = new Date();
   const yest = new Date(Date.now() - 864e5);
-  const time = d.toLocaleTimeString('es-MX', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
-  if (key(d) === key(today)) return `Hoy, ${time}`;
-  if (key(d) === key(yest)) return `Ayer, ${time}`;
+  const time = d.toLocaleTimeString(dateLocale(), { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+  if (key(d) === key(today)) return tr('Hoy, {0}',time);
+  if (key(d) === key(yest)) return tr('Ayer, {0}',time);
   return fmtDateTime(iso);
 };
 
@@ -43,4 +44,4 @@ export const receiptReason = (reason: string | null | undefined, status?: string
 
 /** Mensaje legible de cualquier error. */
 export const errMsg = (e: unknown, fallback = 'Algo salió mal. Intenta de nuevo.'): string =>
-  e instanceof Error && e.message ? e.message : fallback;
+  tr(e instanceof Error && e.message ? e.message : fallback);

@@ -1,3 +1,4 @@
+import { useLocale, tr } from '../lib/i18n';
 import { motivation } from '../domain/card';
 import { Drink, Sparkle } from './Icons';
 
@@ -10,6 +11,7 @@ interface Props {
 
 /** El premio en grande, decorado como cupón de regalo. Dos estados: en camino y listo. */
 export function RewardHero({ rewardName, visits, goal, readyCount }: Props) {
+  useLocale();
   const remaining = Math.max(0, goal - visits);
   const ready = readyCount > 0;
   const pct = Math.min(1, visits / Math.max(1, goal));
@@ -23,7 +25,7 @@ export function RewardHero({ rewardName, visits, goal, readyCount }: Props) {
       <span className="reward-hero__spark s3" aria-hidden="true"><Sparkle size={14} /></span>
       {ready && <span className="confetti" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>}
 
-      <p className="reward-hero__eyebrow">{ready ? '¡Tu premio está listo!' : 'Tu recompensa por visitarnos'}</p>
+      <p className="reward-hero__eyebrow">{ready ? tr("¡Tu premio está listo!") : tr("Tu recompensa por visitarnos")}</p>
 
       <div className="reward-hero__body">
         <div className="reward-hero__visual">
@@ -40,7 +42,7 @@ export function RewardHero({ rewardName, visits, goal, readyCount }: Props) {
         <div className="reward-hero__text">
           <h2 className="reward-hero__name">{rewardName}</h2>
           {ready ? (
-            <p>{readyCount > 1 ? `Tienes ${readyCount} premios. ` : ''}Pídelo en caja en tu próxima visita: el mesero lo aplica a tu cuenta.</p>
+            <p>{readyCount > 1 ? tr("Tienes {0} premios. ",readyCount) : ''}{tr("Pídelo en caja en tu próxima visita: el mesero lo aplica a tu cuenta.")}</p>
           ) : (
             <p><b>{motivation(remaining)}</b> Te {remaining === 1 ? 'falta' : 'faltan'} {remaining} de {goal} visitas.</p>
           )}

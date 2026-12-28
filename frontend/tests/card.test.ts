@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysLeft, firstName, isEmail, localDay, normalizePhone, progressPercent, resolveTheme, stampsFor, tokenFromInput, visitedToday, visitsRemaining } from '../src/domain/card';
+import { daysLeft, firstName, greetingName, isEmail, localDay, normalizePhone, progressPercent, resolveTheme, stampsFor, tokenFromInput, visitedToday, visitsRemaining } from '../src/domain/card';
 import { buildTheme } from '../src/domain/themes';
 import type { CardView } from '../src/domain/types';
 
@@ -91,3 +91,5 @@ describe('tarjeta realista y premio', () => {
     expect(validityLabel('2026-11-01T06:00:00Z')).toBe('Octubre de 2026');
   });
 });
+
+it("shows first name and first available surname, without modifying full name",()=>{expect(greetingName("Kevin Vargas")).toBe("Kevin Vargas");expect(greetingName("Ana Pérez López")).toBe("Ana Pérez");expect(greetingName("Ana")).toBe("Ana");});

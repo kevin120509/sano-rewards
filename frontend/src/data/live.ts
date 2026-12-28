@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { LoyaltyApi } from './port';
+import type { MenuSnapshot } from '../domain/menu';
 import { AppError, type CardView, type GroupPublic, type Profile, type Session } from '../domain/types';
 import type { AdminDashboard, AdminGroup, CustomerDetail, CustomerSummary, Discount, ProgramData, PromotionRow, ReviewItem, Role } from '../domain/staff';
 
@@ -9,11 +10,16 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   });
 
-  const toSession = (s: { user: { id: string; email?: string | null } } | null): Session | null =>
-    s ? { userId: s.user.id, email: s.user.email ?? null } : null;
+  const toSession = (s: { user: { id: string; email?: string | null; app_metadata?: { provider?: string }; user_metadata?: { sano_password_prompt_dismissed?: boolean } } } | null): Session | null =>
+    s ? { userId: s.user.id, email: s.user.email ?? null, ...(s.user.app_metadata?.provider ? { provider: s.user.app_metadata.provider } : {}), ...(s.user.user_metadata?.sano_password_prompt_dismissed === true ? { passwordPromptDismissed: true } : {}) } : null;
 
   const fail = (e: { message?: string; code?: string; status?: number } | null): never => {
     const msg = e?.message ?? 'Error desconocido';
+    if (e?.code === 'invalid_credentials' || /invalid login credentials/i.test(msg)) throw new AppError('unknown', 'Correo o contraseña incorrectos.');
+    if (e?.code === 'email_not_confirmed') throw new AppError('unknown', 'Confirma tu correo antes de iniciar sesión.');
+    if (e?.code === 'weak_password') throw new AppError('unknown', 'Elige una contraseña más segura.');
+    if (e?.code === 'otp_disabled' || e?.code === 'signup_disabled' || e?.code === 'user_not_found' || /signups not allowed for otp|user not found/i.test(msg)) throw new AppError('unknown', 'No pudimos enviar el código. Revisa tu correo o crea una cuenta si todavía no tienes una.');
+    if (e?.code === 'user_already_exists' || /user already registered/i.test(msg)) throw new AppError('unknown', 'Si ya tienes cuenta, entra con tu correo o solicita un código de acceso.');
     if (e?.code === 'P0002') throw new AppError('invalid_qr', 'Este QR no es válido o ya no está activo');
     if (e?.code === '28000') throw new AppError('not_signed_in', 'Inicia sesión para continuar');
     if (e?.code === '23514') throw new AppError('invalid_phone', 'Revisa tu número de teléfono');
@@ -23,7 +29,7 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
     if (e?.status === 429 || /rate limit|too many/i.test(msg)) throw new AppError('rate_limit', 'Demasiados intentos. Espera un momento y vuelve a probar.');
     if (/invalid|expired|token/i.test(msg)) throw new AppError('invalid_code', 'El código no es válido o ya venció');
     if (/fetch|network/i.test(msg)) throw new AppError('network', 'Sin conexión. Revisa tu internet.');
-    throw new AppError('unknown', msg);
+    throw new AppError('unknown', 'No pudimos completar la operación. Inténtalo de nuevo.');
   };
 
   /** Errores del panel: la BD ya manda el mensaje en español (validaciones y permisos). */
@@ -39,6 +45,8 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
   };
 
   return {
+    async getMenuSnapshot(){ const {data,error}=await sb.from('menu_snapshot').select('content,updated_at').eq('id',1).maybeSingle(); if(error)fail(error); return data as MenuSnapshot|null; },
+    watchMenu(onChange){const channel=sb.channel('sano-menu-snapshot').on('postgres_changes',{event:'*',schema:'public',table:'menu_snapshot',filter:'id=eq.1'},onChange).subscribe((status)=>{if(status==='SUBSCRIBED')onChange()});return ()=>{void sb.removeChannel(channel)};},
     async getSession() { const { data } = await sb.auth.getSession(); return toSession(data.session); },
     onAuthChange(cb) {
       const { data } = sb.auth.onAuthStateChange((_e, s) => cb(toSession(s)));
@@ -50,15 +58,24 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
       if (error) fail(error);
     },
     async sendEmailCode(email, meta) {
-      const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, data: meta } });
+      const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: false, data: meta } });
       if (error) fail(error);
     },
     async verifyEmailCode(email, code) {
       const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' });
       if (error) fail(error);
     },
+    async verifySignupCode(email, code) {
+      const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' });
+      if (error) fail(error);
+    },
+    async resendSignupCode(email) {
+      const { error } = await sb.auth.resend({ type: 'signup', email: email.trim() });
+      if (error) fail(error);
+    },
     async signInWithPassword(email, password) {
       const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+      if (error?.code === 'email_not_confirmed') throw new AppError('invalid_code', 'Tu correo todavía no está confirmado. Usa el código de confirmación o solicita un acceso por correo.');
       if (error) throw new AppError('invalid_code', 'Correo o contraseña incorrectos');
     },
     async signUpWithPassword(email, password, meta) {
@@ -68,6 +85,14 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
     },
     async sendPasswordReset(email) {
       const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/nueva-contrasena` });
+      if (error) fail(error);
+    },
+    async myPasswordStatus() {
+      const { data, error } = await sb.rpc("my_password_status");
+      return error || typeof data !== "boolean" ? null : data;
+    },
+    async dismissPasswordPrompt() {
+      const { error } = await sb.auth.updateUser({ data: { sano_password_prompt_dismissed: true } });
       if (error) fail(error);
     },
     async updatePassword(password) {
@@ -92,7 +117,8 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
       if (!u.user) return null;
       const { data, error } = await sb.from('profiles').select('id,email,full_name,phone').eq('id', u.user.id).maybeSingle();
       if (error) fail(error);
-      return (data as Profile | null) ?? { id: u.user.id, email: u.user.email ?? null, full_name: null, phone: null };
+      const base = (data as Profile | null) ?? { id: u.user.id, email: u.user.email ?? null, full_name: null, phone: null };
+      return { ...base, full_name: base.full_name ?? (typeof u.user.user_metadata.full_name === "string" ? u.user.user_metadata.full_name : null), phone: base.phone ?? (typeof u.user.user_metadata.registration_phone === "string" ? u.user.user_metadata.registration_phone : null) };
     },
     async updateProfile(p) {
       const { data: u } = await sb.auth.getUser();
@@ -101,7 +127,7 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
       if (error) fail(error);
     },
     async registerCustomer(token) {
-      const { error } = await sb.rpc('register_customer', token ? { p_token: token } : {});
+      const { error } = await sb.rpc('register_customer', { p_token: token });
       if (error) fail(error);
     },
     async myCard() {
@@ -132,6 +158,7 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
     staffRedeem: (id) => rpc('staff_redeem_reward', { p_customer: id }),
     adminDashboard: () => rpc<AdminDashboard>('admin_dashboard'),
     adminListCustomers: (q, g) => rpc<CustomerSummary[]>('admin_list_customers', { p_q: q, p_group: g }).then((r) => r ?? []),
+    adminSetCustomerStatus: (customerId,status,reason) => rpc<CustomerSummary>('admin_set_customer_status',{p_customer:customerId,p_status:status,p_reason:reason}),
     adminChangeGroup: (c, g) => rpc<CustomerSummary>('admin_change_group', { p_customer: c, p_group: g }),
     adminSetPremium: (c, m) => rpc<CustomerSummary>('admin_set_premium', { p_customer: c, p_months: m }),
     adminVoidVisit: (v, reason) => rpc<{ customer: CustomerSummary }>('admin_void_visit', { p_visit: v, p_reason: reason }).then((r) => r.customer),
@@ -155,7 +182,7 @@ export function createLiveApi(url: string, publishableKey: string): LoyaltyApi {
       p_id: p.id, p_title: p.title, p_subtitle: p.subtitle, p_image_url: p.image_url, p_sort: p.sort, p_active: p.active,
     }).then((r) => r ?? []),
     async uploadPromoImage(file) {
-      if (!/^image\//.test(file.type)) throw new AppError('unknown', 'Elige una imagen (JPG o PNG).');
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new AppError('unknown', 'Elige una imagen (JPG o PNG).');
       if (file.size > 3 * 1024 * 1024) throw new AppError('unknown', 'La imagen pesa más de 3 MB. Usa una más ligera.');
       const ext = (file.name.split('.').pop() ?? 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
       const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;

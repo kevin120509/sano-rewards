@@ -1,3 +1,4 @@
+import { dateLocale } from '../lib/i18n';
 import type { CardView, GroupInfo, ThemeKey } from './types';
 
 export const TZ = 'America/Merida';
@@ -42,31 +43,31 @@ export function daysLeft(endsAtIso: string, now: Date = new Date()): number {
 }
 
 export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long' }): string {
-  return new Intl.DateTimeFormat('es-MX', { timeZone: TZ, ...opts }).format(new Date(iso));
+  return new Intl.DateTimeFormat(dateLocale(), { timeZone: TZ, ...opts }).format(new Date(iso));
 }
 
 export function formatDateTime(iso: string): string {
-  return new Intl.DateTimeFormat('es-MX', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+  return new Intl.DateTimeFormat(dateLocale(), { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 }
 
 /** "9 oct" (para debajo de cada sello). */
 export function formatDayMonth(iso: string): string {
-  return new Intl.DateTimeFormat('es-MX', { timeZone: TZ, day: 'numeric', month: 'short' }).format(new Date(iso)).replace('.', '');
+  return new Intl.DateTimeFormat(dateLocale(), { timeZone: TZ, day: 'numeric', month: 'short' }).format(new Date(iso)).replace('.', '');
 }
 
 /** "10:40 a.m." */
 export function formatTime(iso: string): string {
-  return new Intl.DateTimeFormat('es-MX', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+  return new Intl.DateTimeFormat(dateLocale(), { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 }
 
 /** "jueves 9 de octubre" */
 export function formatLongDate(iso: string): string {
-  return new Intl.DateTimeFormat('es-MX', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso));
+  return new Intl.DateTimeFormat(dateLocale(), { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso));
 }
 
 /** "octubre de 2026" (para agrupar el historial por mes). */
 export function formatMonth(iso: string): string {
-  return new Intl.DateTimeFormat('es-MX', { timeZone: TZ, month: 'long', year: 'numeric' }).format(new Date(iso));
+  return new Intl.DateTimeFormat(dateLocale(), { timeZone: TZ, month: 'long', year: 'numeric' }).format(new Date(iso));
 }
 
 export function firstName(fullName: string | null | undefined): string {
@@ -123,6 +124,12 @@ export function motivation(remaining: number): string {
 /** "Octubre 2026" para la vigencia mensual de la tarjeta (el periodo termina el día 1 del mes siguiente). */
 export function validityLabel(periodEndsAt: string): string {
   const end = new Date(new Date(periodEndsAt).getTime() - 60_000);
-  const s = new Intl.DateTimeFormat('es-MX', { timeZone: TZ, month: 'long', year: 'numeric' }).format(end);
+  const s = new Intl.DateTimeFormat(dateLocale(), { timeZone: TZ, month: 'long', year: 'numeric' }).format(end);
   return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** The full-name field is unstructured; display the short name without altering stored data. */
+export function greetingName(fullName: string | null | undefined): string {
+  const parts = (fullName ?? "").trim().split(/\s+/).filter(Boolean);
+  return parts.slice(0, 2).join(" ");
 }

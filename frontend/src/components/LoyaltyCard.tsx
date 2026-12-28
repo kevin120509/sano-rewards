@@ -1,3 +1,4 @@
+import { useLocale, tr } from '../lib/i18n';
 import { useRef, useState } from 'react';
 import { BRAND } from '../config/brand';
 import { validityLabel } from '../domain/card';
@@ -24,10 +25,11 @@ export interface LoyaltyCardData {
 
 /**
  * Tarjeta con aspecto de tarjeta física (inspirada en la de Sano Bistro):
- * panel claro con la marca y los datos + franja de color "Sano rewards" con las casillas.
+ * panel claro con la marca y los datos + franja de color "Familia Sano Bistro" con las casillas.
  * Se acomoda sola: horizontal cuando hay espacio, vertical en teléfono (container queries).
  */
 export function LoyaltyCard({ data, theme, interactive = true }: { data: LoyaltyCardData; theme: ThemeKey; interactive?: boolean }) {
+  useLocale();
   const ref = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
@@ -50,7 +52,7 @@ export function LoyaltyCard({ data, theme, interactive = true }: { data: Loyalty
 
   return (
     <div className="lcard-wrap">
-      <article ref={ref} className={`lcard ${data.premium ? 'lcard--premium' : ''}`} onPointerMove={tilt} onPointerLeave={reset} aria-label={`Tarjeta ${BRAND.programName} de ${data.fullName}`}>
+      <article ref={ref} className={`lcard ${data.premium ? 'lcard--premium' : ''}`} onPointerMove={tilt} onPointerLeave={reset} aria-label={tr("Tarjeta {0} de {1}",BRAND.programName,data.fullName)}>
         <section className="lcard__paper">
           <div className="lcard__logo" aria-label={BRAND.businessName}>
             <span className="lcard__logo-word">{BRAND.logoTop}<br />{BRAND.logoBottom}</span>
@@ -64,17 +66,17 @@ export function LoyaltyCard({ data, theme, interactive = true }: { data: Loyalty
           </div>
 
           <dl className="lcard__fields">
-            <div className="lfield"><dt>Nombre</dt><dd>{data.fullName}</dd></div>
+            <div className="lfield"><dt>{tr("Nombre")}</dt><dd>{data.fullName}</dd></div>
             <div className="lfield lfield--code">
-              <dt>Tu código</dt>
+              <dt>{tr("Tu código")}</dt>
               <dd>
-                <button type="button" onClick={copy} tabIndex={interactive ? 0 : -1} aria-label={`Copiar código ${data.code}`}>
+                <button type="button" onClick={copy} tabIndex={interactive ? 0 : -1} aria-label={tr("Copiar código {0}",data.code)}>
                   <span>{data.code}</span>{interactive && <Copy size={16} />}
                 </button>
               </dd>
             </div>
           </dl>
-          <p className="lcard__hint" aria-live="polite">{copied ? '¡Código copiado!' : 'Díctalo al mesero al pagar'}</p>
+          <p className="lcard__hint" aria-live="polite">{copied ? tr("¡Código copiado!") : tr("Díctalo al mesero al pagar")}</p>
           <p className="lcard__contact">{BRAND.handle} · {BRAND.phone}</p>
         </section>
 
@@ -82,7 +84,7 @@ export function LoyaltyCard({ data, theme, interactive = true }: { data: Loyalty
           <h2 className="lcard__title">{BRAND.programName.split(' ')[0]} <span>{BRAND.programName.split(' ').slice(1).join(' ')}</span></h2>
           <p className="lcard__sub">Registra tu visita y en la <b>{data.goal}.ª</b> recibe <b>{data.rewardName}</b></p>
           <StampGrid visits={data.visits} goal={data.goal} theme={theme} rewardReady={data.rewardReady} dates={data.visitDates} fresh={data.freshStamps} />
-          <p className="lcard__fine">Vigencia: {validityLabel(data.periodEndsAt)} · {BRAND.finePrint}</p>
+          <p className="lcard__fine">{tr("Vigencia:")+" "}{validityLabel(data.periodEndsAt)} · {BRAND.finePrint}</p>
         </section>
         <span className="lcard__sheen" aria-hidden="true" />
       </article>

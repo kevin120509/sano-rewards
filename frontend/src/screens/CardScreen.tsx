@@ -1,32 +1,27 @@
+import { useLocale, tr } from '../lib/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarIcon, CodeIcon, Cup, JourneyCard, SanoLogo } from '../components/Journey';
+import { CalendarIcon, Cup, JourneyCard, SanoLogo } from '../components/Journey';
 import { RewardModal } from '../components/RewardModal';
-import { BRAND } from '../config/brand';
-import { firstName, formatLongDate, formatTime } from '../domain/card';
-import { COUPON_INFO, couponBadge, couponState, DEFAULT_RULES, fmtLocalDate, lastValidDay } from '../domain/coupons';
+import { greetingName, formatLongDate, formatTime } from '../domain/card';
+import { COUPON_INFO, couponBadge, couponState, activeBenefits, DEFAULT_RULES, fmtLocalDate, lastValidDay, rewardExpiryLabel, remainingRewardDays } from '../domain/coupons';
 import type { CardView, Coupon, CouponKind, RewardReady } from '../domain/types';
 import { useApp } from '../lib/app-context';
 import { qrDataUrl } from '../lib/qr-poster';
 import { loadSeen, saveSeen } from '../lib/seen';
 
-const POLL_MS = 20_000;      // mientras la tarjeta está abierta, revisa si ya se registró la compra
 const FIRST_TIME_MS = 6 * 3600_000; // en un dispositivo nuevo, se anima el sello de las últimas 6 h
 
 export function CardScreen() {
-  const { card, refresh } = useApp();
+  useLocale();
+  const { card } = useApp();
   const [fresh, setFresh] = useState<number[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [modal, setModal] = useState<RewardReady | null>(null);
-  const [showCode, setShowCode] = useState(false);
+  const [showBenefits, setShowBenefits] = useState(false);
+  const benefitsClose = useRef<HTMLButtonElement>(null);
   const timers = useRef<number[]>([]);
 
-  useEffect(() => {
-    const on = () => { if (document.visibilityState === 'visible') void refresh(); };
-    document.addEventListener('visibilitychange', on);
-    const id = window.setInterval(on, POLL_MS);
-    return () => { document.removeEventListener('visibilitychange', on); window.clearInterval(id); };
-  }, [refresh]);
 
   // Sellos nuevos desde la última vez que este dispositivo vio la tarjeta → animación + aviso; bebida lista → aviso al centro.
   useEffect(() => {
@@ -38,7 +33,7 @@ export function CardScreen() {
     if (nuevas.length) {
       setFresh(cardVisits.map((v, i) => (Date.parse(v) > since ? i + 1 : 0)).filter(Boolean));
       const v = nuevas[0];
-      setToast(`¡Se registró tu sello! ${formatLongDate(v)} a las ${formatTime(v)}`);
+      setToast(tr("¡Se registró tu sello! {0} a las {1}",formatLongDate(v),formatTime(v)));
       timers.current.push(window.setTimeout(() => setFresh([]), 2600), window.setTimeout(() => setToast(null), 5200));
     }
     if (card.recent_visits[0] && (!seen.lastAt || Date.parse(card.recent_visits[0]) > Date.parse(seen.lastAt))) saveSeen(card.code, { lastAt: card.recent_visits[0] });
@@ -52,45 +47,48 @@ export function CardScreen() {
     setModal(null);
   };
 
+  useEffect(() => {
+    if (!showBenefits) return;
+    const previous = document.activeElement as HTMLElement | null;
+    benefitsClose.current?.focus();
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowBenefits(false); };
+    window.addEventListener('keydown', escape);
+    return () => { window.removeEventListener('keydown', escape); previous?.focus(); };
+  }, [showBenefits]);
+
   if (!card) return null;
   const rules = card.rules ?? DEFAULT_RULES;
   const complete = card.journey_status === 'complete';
   const coupons = card.coupons ?? [];
   const drink = coupons.find((c) => c.kind === 'drink' && c.status === 'available');
   const subtitle = complete && drink
-    ? `${couponState(drink) === 'soon' ? `Canjéala desde el ${fmtLocalDate(drink.valid_from)}` : 'Ya puedes canjearla'} · vence el ${lastValidDay(drink.expires_at)}`
+    ? `${couponState(drink) === 'soon' ? tr("Canjéala desde el {0}",fmtLocalDate(drink.valid_from)) : tr("Ya puedes canjearla")} · vence el ${rewardExpiryLabel(drink.expires_at)}`
     : undefined;
 
   return (
     <div className="sano">
       <img className="sano__leaves" src="/logo-hojas.svg" alt="" aria-hidden="true" />
       <header className="sano__head">
-        <SanoLogo height={34} />
-        <p className="sano__tag">Tu tarjeta de lealtad</p>
-        <h1 className="sano__hello"><span>Hola,</span> {firstName(card.full_name)}</h1>
+        <h1 className="sano__hello"><span>{tr("Hola,")}</span> {greetingName(card.full_name)}</h1>
+        <SanoLogo height={28} />
       </header>
 
       <div className="sano__cols">
         <div className="sano__main">
           <JourneyCard stamps={card.visits_count} goal={card.visits_goal || rules.goal} complete={complete}
-                       dates={card.card_visits} fresh={fresh} subtitle={subtitle}
-                       title={complete ? '¡Tu bebida va por nosotros!' : undefined} />
-          <button type="button" className="sano__codebtn" onClick={() => setShowCode(true)}>
-            <CodeIcon /> Mostrar código y QR
-          </button>
+                       dates={card.card_visits} fresh={fresh} subtitle={subtitle} milestoneBenefits={card.milestone_benefits}
+                       title={tr("Mis visitas")} />
+          <button type="button" className="sano__codebtn sano__benefitsbtn" onClick={() => setShowBenefits(true)} aria-haspopup="dialog">{tr("Mis beneficios")}</button>
         </div>
 
         <div className="sano__side">
-          <Benefits coupons={coupons} usedToday={!!card.coupon_redeemed_today} rules={rules} />
           <Promotions card={card} />
-          <nav className="sano__links">
-            <Link to="/condiciones">Cómo ganar beneficios y condiciones</Link>
-            <a href={`https://instagram.com/${BRAND.handle.replace('@', '')}`} target="_blank" rel="noreferrer">{BRAND.handle}</a>
-          </nav>
+          <Link to="/menu" className="btn btn--ghost btn--block">{tr("Ver menú completo")}</Link>
+
         </div>
       </div>
 
-      {showCode && <CodeSheet card={card} onClose={() => setShowCode(false)} />}
+      {showBenefits && <div className="codesheet benefits-sheet" role="dialog" aria-modal="true" aria-labelledby="benefits-h" onClick={() => setShowBenefits(false)}><div className="codesheet__box benefits-sheet__box" onClick={(e) => e.stopPropagation()}><Benefits coupons={coupons} usedToday={!!card.coupon_redeemed_today} /><Link to="/condiciones" onClick={() => setShowBenefits(false)}>{tr("Cómo ganar beneficios y condiciones")}</Link><button ref={benefitsClose} type="button" className="btn btn--primary btn--block" onClick={() => setShowBenefits(false)}>{tr("Cerrar")}</button></div></div>}
       {toast && <div className="vtoast" role="status"><span aria-hidden="true">✓</span> {toast}</div>}
       {modal && <RewardModal rewardName="tu bebida gratis" code={card.code} onClose={closeModal} />}
     </div>
@@ -109,17 +107,15 @@ function CouponArt({ kind }: { kind: CouponKind }) {
   );
 }
 
-/** "Tus beneficios": cupones vigentes con su fecha exacta de vencimiento (y los recién usados). */
-function Benefits({ coupons, usedToday, rules }: { coupons: Coupon[]; usedToday: boolean; rules: CardView['rules'] & object }) {
-  const list = coupons.filter((c) => c.status === 'available' || (c.status === 'redeemed' && c.redeemed_at && Date.now() - Date.parse(c.redeemed_at) < 3 * 864e5));
+/** Beneficios pendientes de canje, con vigencia y disponibilidad. */
+function Benefits({ coupons, usedToday }: { coupons: Coupon[]; usedToday: boolean }) {
+  useLocale();
+  const list = activeBenefits(coupons);
   return (
     <section className="benefits" aria-labelledby="benefits-h">
-      <h2 id="benefits-h" className="sano__h2">Tus beneficios</h2>
+      <h2 id="benefits-h" className="sano__h2">{tr("Mis beneficios")}</h2>
       {list.length === 0 ? (
-        <p className="benefits__empty">
-          Aún no tienes cupones. Si la compra de tu primer sello es de <b>${rules.bakery_min}</b> o más te regalamos <b>panadería</b>,
-          y con una compra de <b>${rules.coldfoam_min}</b> o más, un <b>cold foam</b>.
-        </p>
+        <p className="benefits__empty">{tr("Por ahora no tienes beneficios disponibles.")}</p>
       ) : (
         <ul className="benefits__list">
           {list.map((c) => {
@@ -128,10 +124,11 @@ function Benefits({ coupons, usedToday, rules }: { coupons: Coupon[]; usedToday:
               <li key={c.id} className={`bitem bitem--${st}`}>
                 <CouponArt kind={c.kind} />
                 <div className="bitem__body">
-                  <b>{COUPON_INFO[c.kind].title}</b>
+                  <b>{tr(COUPON_INFO[c.kind].title)}</b>
                   <span className="bitem__date"><CalendarIcon />
-                    {st === 'redeemed' && c.redeemed_at ? `Canjeado el ${new Date(c.redeemed_at).toLocaleDateString('es-MX', { timeZone: 'America/Merida', day: 'numeric', month: 'short' })}` : `Vence el ${lastValidDay(c.expires_at)}`}
+                    {tr("Vence el {0}",c.kind === 'drink' ? rewardExpiryLabel(c.expires_at) : lastValidDay(c.expires_at))}
                   </span>
+                  {c.kind === "drink" && (st === "ready" || st === "soon") && <small>{tr("Te quedan")+" "}{remainingRewardDays(c.expires_at)}{" "+tr("días")}</small>}
                 </div>
                 <span className={`bitem__pill bitem__pill--${st}`}>{couponBadge(c)}</span>
               </li>
@@ -139,19 +136,19 @@ function Benefits({ coupons, usedToday, rules }: { coupons: Coupon[]; usedToday:
           })}
         </ul>
       )}
-      <p className="benefits__rule">Un cupón por día</p>
-      {usedToday && list.some((c) => c.status === 'available') && <p className="benefits__note">Hoy ya usaste un cupón; los demás siguen disponibles hasta su fecha.</p>}
+      {usedToday && list.some((c) => c.status === 'available') && <p className="benefits__note">{tr("Hoy ya usaste un cupón; los demás siguen disponibles hasta su fecha.")}</p>}
     </section>
   );
 }
 
-/** "Promociones del mes": publicidad que sube la dueña desde su panel. Siempre visible. */
+/** "Productos de temporada": publicidad que sube la dueña desde su panel. Siempre visible. */
 function Promotions({ card }: { card: CardView }) {
+  useLocale();
   const promos = card.promotions ?? [];
   return (
     <section className="promos" aria-labelledby="promos-h">
-      <h2 id="promos-h" className="sano__h2">Promociones del mes</h2>
-      {promos.length === 0 ? <p className="promos__empty">Muy pronto verás aquí las promociones del mes.</p> : (
+      <h2 id="promos-h" className="sano__h2">{tr("Productos de temporada")}</h2>
+      {promos.length === 0 ? <p className="promos__empty">{tr("Muy pronto verás aquí los productos de temporada.")}</p> : (
         <ul className="promos__list">
           {promos.map((p) => (
             <li key={p.id} className="promo">
@@ -169,7 +166,8 @@ function Promotions({ card }: { card: CardView }) {
 }
 
 /** "Mostrar mi código": código grande + datos para que el mesero lo escriba en la nota de Loyverse. */
-function CodeSheet({ card, onClose }: { card: CardView; onClose(): void }) {
+export function CodeSheet({ card, onClose }: { card: CardView; onClose(): void }) {
+  useLocale();
   const btn = useRef<HTMLButtonElement>(null);
   const [qr, setQr] = useState<string | null>(null);
   useEffect(() => {
@@ -187,17 +185,16 @@ function CodeSheet({ card, onClose }: { card: CardView; onClose(): void }) {
   return (
     <div className="codesheet" role="dialog" aria-modal="true" aria-labelledby="codesheet-code" onClick={onClose}>
       <div className="codesheet__box" onClick={(e) => e.stopPropagation()}>
-        <p className="codesheet__stamps"><Cup size={30} /> {complete ? 'Tarjeta completa · bebida gratis' : `${card.visits_count} de ${card.visits_goal} sellos`}</p>
-        {qr && <img className="codesheet__qr" src={qr} alt={`Código QR ${card.code}`} width={200} height={200} />}
-        <p className="codesheet__label">Tu código</p>
+        <p className="codesheet__stamps"><Cup size={30} /> {complete ? tr("Tarjeta completa · bebida gratis") : `${card.visits_count} de ${card.visits_goal} sellos`}</p>
+        {qr && <img className="codesheet__qr" src={qr} alt={tr("Código QR {0}",card.code)} width={200} height={200} />}
+        <p className="codesheet__label">{tr("Tu código")}</p>
         <p id="codesheet-code" className="codesheet__code">{card.code}</p>
-        <p className="codesheet__hint">Muéstralo para que lo escaneen, o díctalo al mesero al pagar.</p>
         <dl className="codesheet__data">
           <dd>{card.full_name}</dd>
           {card.phone && <dd>{card.phone.replace(/^\+52/, '').replace(/(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3')}</dd>}
           {card.email && <dd>{card.email}</dd>}
         </dl>
-        <button ref={btn} type="button" className="btn btn--primary btn--block" onClick={onClose}>Listo</button>
+        <button ref={btn} type="button" className="btn btn--primary btn--block" onClick={onClose}>{tr("Listo")}</button>
       </div>
     </div>
   );

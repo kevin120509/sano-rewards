@@ -4,7 +4,7 @@ export const BRAND = {
   logoTop: 'sano',
   logoBottom: 'bistro',
   logoSub: 'CAFÉ',
-  programName: 'Sano rewards',
+  programName: 'Familia Sano Bistro',
   handle: '@sanobistro',
   phone: '999 530 5545',
   address: 'Calle 77 (antes 27) No. 8E x 44 y 46, Col. Ismael García, C.P. 97320, Progreso, Yucatán',
@@ -13,7 +13,7 @@ export const BRAND = {
   publicUrl: 'https://sano-rewards-real.vercel.app',
   /** Se muestra si la BD aún no tiene premio configurado para el grupo. */
   fallbackReward: 'un premio de cortesía',
-  finePrint: 'Válida por 1 mes · 1 visita por día · Personal e intransferible',
+  finePrint: 'Válida por 30 días · 1 visita por día · Personal e intransferible',
 } as const;
 
 /** Nombre público de la membresía general; conserva el prefijo C y su QR existente. */
